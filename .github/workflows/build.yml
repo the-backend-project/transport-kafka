@@ -1,0 +1,48 @@
+name: Build
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+# GITHUB_TOKEN reads the backend libraries from GitHub Packages
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  # The tests, against SQL Server and a Kafka broker, and the native image of native-test, run against them too
+  build:
+    runs-on: ubuntu-latest
+    # Fails a hanging build, e.g. a database or broker that doesn't start, rather than waiting for GitHub's limit of 6
+    # hours
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Start test database
+        run: bin/start-mssql.sh
+      - name: Start Kafka
+        run: bin/start-kafka.sh
+      # Writes a settings.xml with the server github, whose credentials are the token of the job
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+          cache: maven
+          server-id: github
+          server-username: GITHUB_ACTOR
+          server-password: GITHUB_TOKEN
+      - name: Build and test
+        run: mvn -B verify -Daether.artifactResolver.postProcessor.trustedChecksums.failIfMissing=true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Quick build mode (-Ob), as this only checks that the image runs
+      - name: Build and run the native image
+        run: NATIVE_IMAGE_OPTS=-Ob bin/native-test.sh
+      # The containers are removed when they stop, so their logs are shown while they run
+      - name: Show the logs of the database and the broker
+        if: failure()
+        run: docker logs mssql; docker logs kafka
