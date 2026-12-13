@@ -13,7 +13,7 @@
   <description>The Kafka inbox: consumes Kafka records into the state machine, deduplicated by their message id</description>
 
   <properties>
-    <java.module.name>com.github.thxmasj.backend.kafka.inbox</java.module.name>
+    <java.module.name>com.github.thxmasj.backend.transport.kafka.inbox</java.module.name>
   </properties>
 
   <dependencies>

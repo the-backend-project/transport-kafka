@@ -14,7 +14,7 @@
   <artifactId>kafka-diagrams</artifactId>
 
   <properties>
-    <java.module.name>com.github.thxmasj.backend.kafka.diagrams</java.module.name>
+    <java.module.name>com.github.thxmasj.backend.transport.kafka.diagrams</java.module.name>
     <maven.deploy.skip>true</maven.deploy.skip>
   </properties>
 
@@ -41,7 +41,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>com.github.thxmasj.backend.kafka.diagrams.Main</mainClass>
+              <mainClass>com.github.thxmasj.backend.transport.kafka.diagrams.Main</mainClass>
               <addClasspath>true</addClasspath>
               <classpathPrefix>lib/</classpathPrefix>
             </manifest>

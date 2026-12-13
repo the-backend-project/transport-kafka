@@ -13,7 +13,7 @@
   <description>The Kafka outbox: produces Kafka records from the transitions of the state machine, at least once</description>
 
   <properties>
-    <java.module.name>com.github.thxmasj.backend.kafka.outbox</java.module.name>
+    <java.module.name>com.github.thxmasj.backend.transport.kafka.outbox</java.module.name>
   </properties>
 
   <dependencies>

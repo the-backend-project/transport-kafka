@@ -13,7 +13,7 @@
   <description>Kafka records and their data types, shared by the Kafka inbox and outbox</description>
 
   <properties>
-    <java.module.name>com.github.thxmasj.backend.kafka</java.module.name>
+    <java.module.name>com.github.thxmasj.backend.transport.kafka</java.module.name>
   </properties>
 
   <dependencies>

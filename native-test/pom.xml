@@ -43,7 +43,7 @@
         <configuration>
           <archive>
             <manifest>
-              <mainClass>com.github.thxmasj.backend.kafka.nativetest.NativeTest</mainClass>
+              <mainClass>com.github.thxmasj.backend.transport.kafka.nativetest.NativeTest</mainClass>
               <addClasspath>true</addClasspath>
               <classpathPrefix>lib/</classpathPrefix>
             </manifest>

@@ -49,7 +49,7 @@ also for a public package. Add the repository and the modules to the application
 ```
 
 with the token in `~/.m2/settings.xml`, as a server with the id of the repository. A module of the application
-requires `com.github.thxmasj.backend.kafka.inbox` or `com.github.thxmasj.backend.kafka.outbox`.
+requires `com.github.thxmasj.backend.transport.kafka.inbox` or `com.github.thxmasj.backend.transport.kafka.outbox`.
 
 ## The inbox
 
