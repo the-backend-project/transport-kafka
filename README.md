@@ -105,8 +105,7 @@ The consumer's properties are those of a Kafka consumer, with `group.id` require
 deserializers of bytes. The records of a poll are processed before the next poll, which must come within
 `max.poll.interval.ms`: lower `max.poll.records` if the records may take long.
 
-The state diagram of an inbox request, as `bin/draw-diagrams.sh` draws it from the one above. A record has no
-authorizer, so it is never rejected as unauthorized:
+The state diagram of an inbox request, as `bin/draw-diagrams.sh` draws it from the one above:
 
 ![State diagram of a Kafka inbox request: a record received is rejected as invalid, rejected as a repeat or dispatched, and completed](docs/images/kafka-inbox-request.svg)
 
