@@ -12,12 +12,16 @@ application adds it.
 
 ## Modules
 
+The modules are laid out as the backend's are, under `modules`: the libraries, which applications depend on, in
+`libs`, and the modules the project runs on its own code, which aren't published, in `tests` and `tools`.
+
 ```
-common/       kafka-common: KafkaRecord, and its data type, which stores a record in the event log as text
-inbox/        kafka-inbox: KafkaInboxRequest, KafkaInbox and KafkaInboxConsumer
-outbox/       kafka-outbox: KafkaOutbox, KafkaAtLeastOnceBuilder and KafkaOutboxProducer
-native-test/  kafka-native-test: an application run as a native image by bin/native-test.sh, not published
-diagrams/     kafka-diagrams: draws the diagrams below into docs/images, run by bin/draw-diagrams.sh, not published
+modules/libs/common/        kafka-common: KafkaRecord, and its data type, which stores a record in the event log as text
+modules/libs/inbox/         kafka-inbox: KafkaInboxRequest, KafkaInbox and KafkaInboxConsumer
+modules/libs/outbox/        kafka-outbox: KafkaOutbox, KafkaAtLeastOnceBuilder and KafkaOutboxProducer
+modules/libs/functions/     kafka-functions: KafkaTriggerFilter, which takes the records the Azure Functions host delivers
+modules/tests/native-test/  kafka-native-test: an application run as a native image by bin/native-test.sh
+modules/tools/diagrams/     kafka-diagrams: draws the diagrams below into docs/images, run by bin/draw-diagrams.sh
 ```
 
 The modules use [`kafka-clients`](https://kafka.apache.org/documentation/#api), Kafka's own client library, rather
@@ -101,8 +105,7 @@ The consumer's properties are those of a Kafka consumer, with `group.id` require
 deserializers of bytes. The records of a poll are processed before the next poll, which must come within
 `max.poll.interval.ms`: lower `max.poll.records` if the records may take long.
 
-The state diagram of an inbox request, as `bin/draw-diagrams.sh` draws it from the one above. A record has no
-authorizer, so it is never rejected as unauthorized:
+The state diagram of an inbox request, as `bin/draw-diagrams.sh` draws it from the one above:
 
 ![State diagram of a Kafka inbox request: a record received is rejected as invalid, rejected as a repeat or dispatched, and completed](docs/images/kafka-inbox-request.svg)
 
@@ -160,13 +163,99 @@ The modules work in a native image. They carry the reachability metadata `kafka-
 configuration and the plain-text protocol, in `META-INF/native-image`: without it, a native image fails to create the
 consumer or the producer. `bin/native-test.sh` builds the application of `native-test` as a native image, which sends
 a record by the outbox and consumes it by the inbox, and CI runs it. Other configurations, e.g. SASL or compression,
-aren't tested, and may need more metadata.
+aren't tested, and may need more metadata. `kafka-functions` carries no metadata of its own, as it reads the
+invocations with Jackson's tree model, without reflection, but `native-test` doesn't run it.
 
 ## Records delivered by the Azure Functions host
 
-On Azure Functions, where an app scales to zero, the Functions host consumes the records and passes them to the
-application. The inbox doesn't take records delivered that way yet: see
-[#504](https://github.com/the-backend-project/backend/issues/504).
+On Azure Functions an app scales to zero, and a consumer polling Kafka stops with it. There the Functions host consumes
+the records, with the Kafka trigger of a function, and sends each invocation of the function to the application, a
+[custom handler](https://learn.microsoft.com/azure/azure-functions/functions-custom-handlers), as a `POST` to the
+function's name, e.g. `/orders`. `KafkaTriggerFilter`, of the module `kafka-functions`, answers it in the application's
+HTTP server, before the request reaches the HTTP inbox, and takes the records into the Kafka inbox:
+
+```java
+KafkaInbox inbox = KafkaInbox.of(List.of(PlaceOrder));
+StateMachine stateMachine = ... // with inbox.entityTypes(), httpInbox.entityTypes() and the application's entity types
+new NettyHttpServer(stateMachine, httpInbox)
+    .filter(KafkaTriggerFilter.of(stateMachine, inbox).function("orders"))
+    .listen(port);
+```
+
+Filters see a request in the order they are added, and the host calls the custom handler on localhost without
+credentials. So add the `KafkaTriggerFilter` before any filter which authenticates, rejects or rewrites requests, or
+the invocations don't reach it as the host sent them.
+
+An application with no HTTP requests of its own gives the server `HttpInbox.of(List.of())`. The module requires
+`com.github.thxmasj.backend.transport.kafka.functions`, and the artifact is `kafka-functions`.
+
+- **The same inbox.** A record delivered by the host is parsed, routed and deduplicated as one polled by
+  `KafkaInboxConsumer` is, with the same inbox requests: by the header `message-id`, or else its topic, partition and
+  offset. The host delivers a record at least once, too.
+- **Answers.** An invocation is answered with `200 OK` once every record of it has an outcome: completed, or stored as
+  rejected. It is answered with `500 Internal Server Error` if a record's transaction fails, e.g. as the database is
+  unavailable, or the record has no outcome within the processing timeout, 30 seconds by default, so that the host
+  delivers the invocation again. The records of it which had outcomes are then repeats.
+- **Batches.** With `"cardinality": "MANY"` an invocation has a batch of records, whose partitions are processed in
+  parallel and the records of a partition in order, until one fails. A batch takes up to the processing timeout for
+  each record of a partition, so `maxBatchSize`, the response timeout of the `NettyHttpServer`, 30 seconds by default,
+  and the `functionTimeout` of the host must allow for it, or the invocation fails every time.
+- **The format.** The trigger must have `"dataType": "string"`, which gives the filter the whole record as JSON, with
+  its position, key and headers. A value which isn't text loses bytes that way, and `"dataType": "binary"` gives the
+  value only, so it isn't taken: such an invocation fails. The key is taken as text, as with the default
+  `"keyDataType": "string"`.
+
+By default the host commits the offsets of an invocation that failed, and the records are lost, unlike with the
+consumer. To have it deliver them again until they are processed, as the consumer does, turn that off and retry
+without end in `host.json`:
+
+```json
+{
+  "version": "2.0",
+  "extensionBundle": {
+    "id": "Microsoft.Azure.Functions.ExtensionBundle",
+    "version": "[4.0.0, 5.0.0)"
+  },
+  "extensions": {
+    "kafka": {
+      "commitOnFailure": false,
+      "maxRetries": -1
+    }
+  }
+}
+```
+
+and give the function a retry policy with a backoff, as the host retries at once otherwise, in its `function.json`,
+e.g. `orders/function.json`:
+
+```json
+{
+  "bindings": [
+    {
+      "type": "kafkaTrigger",
+      "direction": "in",
+      "name": "records",
+      "topic": "orders",
+      "brokerList": "%KAFKA_BROKERS%",
+      "consumerGroup": "orders",
+      "dataType": "string",
+      "cardinality": "MANY"
+    }
+  ],
+  "retry": {
+    "strategy": "exponentialBackoff",
+    "maxRetryCount": -1,
+    "minimumInterval": "00:00:01",
+    "maximumInterval": "00:01:00"
+  }
+}
+```
+
+`commitOnFailure` and `maxRetries` are settings of version 4.3.0 of the Kafka extension, in the extension bundle 4.x,
+which aren't in Microsoft's documentation yet. They are read in
+[`KafkaOptions`](https://github.com/Azure/azure-functions-kafka-extension/blob/dev/src/Microsoft.Azure.WebJobs.Extensions.Kafka/Config/KafkaOptions.cs)
+of the extension. The Flex Consumption plan supports custom handlers and the Kafka trigger. The filter is tested with
+invocations written as the host's source code writes them, not against a running host.
 
 ## Building and testing
 

@@ -13,7 +13,8 @@ where they apply here. In particular:
   one, ask the user to if the tests can't connect.
 - After changing what a native image needs, e.g. upgrading `kafka-clients`, check the native image with
   `bin/native-test.sh` after `mvn package -DskipTests`, and update the reachability metadata in
-  `inbox/src/main/resources/META-INF/native-image` and `outbox/src/main/resources/META-INF/native-image`.
+  `modules/libs/inbox/src/main/resources/META-INF/native-image` and
+  `modules/libs/outbox/src/main/resources/META-INF/native-image`.
 - After adding or upgrading a dependency or plugin, record the checksums and sort `.mvn/checksums/checksums.sha256`
   with `LC_ALL=C sort`, as the backend project does.
 - After changing the inbox or outbox requests, draw the diagrams again with `bin/draw-diagrams.sh`, and look at them,
