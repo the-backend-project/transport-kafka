@@ -5,7 +5,8 @@ import static java.lang.System.Logger.Level.WARNING;
 
 import com.github.thxmasj.backend.core.StateMachine;
 import com.github.thxmasj.backend.transport.kafka.KafkaRecord;
-import com.github.thxmasj.backend.transport.inbox.Outcome;
+import com.github.thxmasj.backend.transport.kafka.inbox.internal.RecordProcessor;
+import com.github.thxmasj.backend.transport.kafka.inbox.internal.RecordProcessor.PartitionResult;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -26,8 +27,6 @@ import org.apache.kafka.clients.consumer.OffsetAndMetadata;
 import org.apache.kafka.common.TopicPartition;
 import org.apache.kafka.common.header.Header;
 import org.apache.kafka.common.serialization.ByteArrayDeserializer;
-import reactor.core.publisher.Flux;
-import reactor.core.publisher.Mono;
 
 /// Consumes the records of the topics of a [KafkaInbox] into the state machine, with a Kafka consumer of a consumer
 /// group. Each record is triggered on the inbox's routing, in a transaction of the state machine, and its offset is
@@ -72,11 +71,8 @@ public final class KafkaInboxConsumer {
   ///                                  `group.id`, which committing the offsets needs
   public KafkaInboxConsumer(StateMachine stateMachine, KafkaInbox inbox, Map<String, ?> properties) {
     this(stateMachine, inbox, checked(properties), Duration.ofSeconds(30), Duration.ofSeconds(1), Duration.ofMillis(500));
-    if (!stateMachine.runs(inbox.requestRouting()))
-      throw new IllegalArgumentException(
-          "The state machine doesn't run the request routing of the inbox. Create it with the entity types of the same " +
-          "inbox the consumer is given."
-      );
+    // Checks that the state machine runs the inbox's routing
+    new RecordProcessor(stateMachine, inbox, processingTimeout);
   }
 
   private KafkaInboxConsumer(
@@ -147,13 +143,10 @@ public final class KafkaInboxConsumer {
     void close();
   }
 
-  /// What became of the records of a partition of a poll: the offset to commit, of the record after the last one with
-  /// an outcome, or null if none has one, and whether a record failed, which the partition is sought back to
-  private record PartitionResult(TopicPartition partition, Long nextOffset, Long failedOffset) {}
-
   private final class PollLoop implements Running {
 
     private final Thread thread = Thread.ofPlatform().name("kafka-inbox-consumer").unstarted(this::run);
+    private final RecordProcessor processor = new RecordProcessor(stateMachine, inbox, processingTimeout);
     private final CountDownLatch stopped = new CountDownLatch(1);
     private final Map<TopicPartition, Instant> pausedUntil = new ConcurrentHashMap<>();
     private volatile boolean closing;
@@ -197,18 +190,20 @@ public final class KafkaInboxConsumer {
     }
 
     private void process(KafkaConsumer<byte[], byte[]> consumer, ConsumerRecords<byte[], byte[]> records) {
-      List<PartitionResult> results = Flux.fromIterable(records.partitions())
-          .flatMap(partition -> processPartition(partition, records.records(partition)))
-          .collectList()
-          .block();
+      var received = new ArrayList<KafkaRecord<byte[]>>();
+      for (TopicPartition partition : records.partitions())
+        for (ConsumerRecord<byte[], byte[]> record : records.records(partition))
+          received.add(kafkaRecord(record));
+      List<PartitionResult> results = processor.process(received).block();
       var offsets = new HashMap<TopicPartition, OffsetAndMetadata>();
       for (PartitionResult result : results) {
+        var partition = new TopicPartition(result.topic(), result.partition());
         if (result.nextOffset() != null)
-          offsets.put(result.partition(), new OffsetAndMetadata(result.nextOffset()));
-        if (result.failedOffset() != null) {
-          consumer.seek(result.partition(), result.failedOffset());
-          consumer.pause(List.of(result.partition()));
-          pausedUntil.put(result.partition(), Instant.now().plus(retryBackoff));
+          offsets.put(partition, new OffsetAndMetadata(result.nextOffset()));
+        if (result.failed()) {
+          consumer.seek(partition, result.failedOffset());
+          consumer.pause(List.of(partition));
+          pausedUntil.put(partition, Instant.now().plus(retryBackoff));
         }
       }
       if (offsets.isEmpty())
@@ -219,33 +214,6 @@ public final class KafkaInboxConsumer {
         // The records are consumed again, by this or another consumer, and get the outcomes they have
         logger.log(WARNING, "The offsets " + offsets + " of the Kafka inbox weren't committed", e);
       }
-    }
-
-    /// Processes the records of the partition in order, until one fails
-    private Mono<PartitionResult> processPartition(TopicPartition partition, List<ConsumerRecord<byte[], byte[]>> records) {
-      return Flux.fromIterable(records)
-          .concatMap(record -> outcome(record)
-              .map(_ -> new PartitionResult(partition, record.offset() + 1, null))
-              .onErrorResume(e -> {
-                logger.log(WARNING, "The record " + partition + "@" + record.offset() + " of the Kafka inbox failed, and is consumed again", e);
-                return Mono.just(new PartitionResult(partition, null, record.offset()));
-              }))
-          .takeUntil(result -> result.failedOffset() != null)
-          .reduce((last, next) -> new PartitionResult(
-              partition,
-              next.nextOffset() != null ? next.nextOffset() : last.nextOffset(),
-              next.failedOffset()
-          ));
-    }
-
-    private Mono<Outcome> outcome(ConsumerRecord<byte[], byte[]> record) {
-      return Mono.defer(() -> stateMachine.onEvent(inbox.trigger(), kafkaRecord(record), processingTimeout)
-          // The first event is the record received, the second the outcome
-          .skip(1)
-          .next()
-          .map(event -> (Outcome) event.getUnmarshalledData())
-          .switchIfEmpty(Mono.error(() -> new IllegalStateException("No outcome")))
-          .timeout(processingTimeout));
     }
 
     @Override

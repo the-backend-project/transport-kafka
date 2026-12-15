@@ -21,6 +21,7 @@
     <module>common</module>
     <module>inbox</module>
     <module>outbox</module>
+    <module>functions</module>
     <module>native-test</module>
     <module>diagrams</module>
   </modules>
@@ -72,6 +73,11 @@
       </dependency>
       <dependency>
         <groupId>com.github.thxmasj.backend</groupId>
+        <artifactId>kafka-functions</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.github.thxmasj.backend</groupId>
         <artifactId>core</artifactId>
         <version>${backend.version}</version>
       </dependency>
@@ -83,6 +89,11 @@
       <dependency>
         <groupId>com.github.thxmasj.backend</groupId>
         <artifactId>transport-outbox</artifactId>
+        <version>${backend.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.github.thxmasj.backend</groupId>
+        <artifactId>http-inbox</artifactId>
         <version>${backend.version}</version>
       </dependency>
       <dependency>
