@@ -19,5 +19,42 @@ where they apply here. In particular:
 - After changing the inbox or outbox requests, draw the diagrams again with `bin/draw-diagrams.sh`, and look at them,
   in the light and the dark colour scheme, before committing them.
 - Keep the README, and the page of the Kafka transport in the backend's docs (`docs/kafka.md`), in line with the change.
+
+<!-- BEGIN shared conventions: copied from the-backend-project/agents, change them there -->
+## Git and GitHub
+
+- Work on an issue in a worktree of its own, outside the main checkout, never by switching branches in the main
+  checkout. The user creates the worktree, by hand or with an editor, and starts the agent in it. The branch is
+  named `issue-N-<slug>` after the issue.
+- Don't rely on IntelliJ's MCP tools for code in a worktree: they only work on projects open in the IDE, which a
+  worktree isn't, and answer from the main checkout or fail.
+- Rebase onto `main` before the first push, and merge `main` into the branch after that. Don't force-push a branch that
+  has been pushed.
 - Don't add `Co-Authored-By` trailers for coding agents to commit messages.
-- Pass the text of an issue, pull request or comment to `gh` with `--body-file`, never with `--body`.
+- Include `Closes #N` in the description of a pull request that resolves issue N. Say which documentation was updated, or
+  why none needed to change.
+- When you create a repository in the organization, tell the user, so that an owner can take it over: until then you
+  are its admin, and it has no rules for `main` (see
+  [Repositories the agents create](https://github.com/the-backend-project/agents#repositories-the-agents-create)).
+  Clone it next to the main checkout of this repository, in the directory the sandbox mounts.
+- Add issues you create to the [project board](https://github.com/orgs/the-backend-project/projects/1), as Todo, if you
+  have access to it.
+- Pass the text of an issue, pull request or comment to `gh` with `--body-file`, from a file or from a quoted heredoc
+  (`--body-file - <<'EOF'`), never with `--body`. Inside double quotes the shell runs whatever is in backticks, so
+  Markdown code spans would be executed as commands and dropped from the text.
+- Write a bare `@name` in issues, pull requests and comments only to notify that user. Put code and placeholders such as
+  `@me` in backticks.
+
+## Skills
+
+The skills are in `.agents/skills`, which Claude Code finds through the symbolic link `.claude/skills`. Keep them free
+of features only one agent has, such as argument placeholders or tool names. A tool that the environment gives every
+agent, such as a tool of the editor the agents run in, may be named, if the skill also says what to do where the tool
+is missing.
+
+- `/fix N` takes issue N from the board to a pull request, following the conventions above. See
+  [The `/fix` skill](https://github.com/the-backend-project/agents#the-fix-skill).
+- `/fix` and this part of `AGENTS.md` are copied from
+  [the-backend-project/agents](https://github.com/the-backend-project/agents), and a check fails when a copy differs.
+  Change them there, not in a copy.
+<!-- END shared conventions -->
