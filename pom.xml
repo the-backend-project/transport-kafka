@@ -17,13 +17,10 @@
   <version>0.2.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
+  <!-- The modules are under modules/, as the backend's are: the libraries in libs, the native image test in tests and
+       the diagrams in tools -->
   <modules>
-    <module>common</module>
-    <module>inbox</module>
-    <module>outbox</module>
-    <module>functions</module>
-    <module>native-test</module>
-    <module>diagrams</module>
+    <module>modules</module>
   </modules>
 
   <properties>

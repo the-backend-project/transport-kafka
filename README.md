@@ -12,13 +12,16 @@ application adds it.
 
 ## Modules
 
+The modules are laid out as the backend's are, under `modules`: the libraries, which applications depend on, in
+`libs`, and the modules the project runs on its own code, which aren't published, in `tests` and `tools`.
+
 ```
-common/       kafka-common: KafkaRecord, and its data type, which stores a record in the event log as text
-inbox/        kafka-inbox: KafkaInboxRequest, KafkaInbox and KafkaInboxConsumer
-outbox/       kafka-outbox: KafkaOutbox, KafkaAtLeastOnceBuilder and KafkaOutboxProducer
-functions/    kafka-functions: KafkaTriggerFilter, which takes the records the Azure Functions host delivers
-native-test/  kafka-native-test: an application run as a native image by bin/native-test.sh, not published
-diagrams/     kafka-diagrams: draws the diagrams below into docs/images, run by bin/draw-diagrams.sh, not published
+modules/libs/common/        kafka-common: KafkaRecord, and its data type, which stores a record in the event log as text
+modules/libs/inbox/         kafka-inbox: KafkaInboxRequest, KafkaInbox and KafkaInboxConsumer
+modules/libs/outbox/        kafka-outbox: KafkaOutbox, KafkaAtLeastOnceBuilder and KafkaOutboxProducer
+modules/libs/functions/     kafka-functions: KafkaTriggerFilter, which takes the records the Azure Functions host delivers
+modules/tests/native-test/  kafka-native-test: an application run as a native image by bin/native-test.sh
+modules/tools/diagrams/     kafka-diagrams: draws the diagrams below into docs/images, run by bin/draw-diagrams.sh
 ```
 
 The modules use [`kafka-clients`](https://kafka.apache.org/documentation/#api), Kafka's own client library, rather

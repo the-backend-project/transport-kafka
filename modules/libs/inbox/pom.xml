@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.github.thxmasj.backend</groupId>
-    <artifactId>transport-kafka-parent</artifactId>
+    <artifactId>transport-kafka-libs</artifactId>
     <version>0.2.0-SNAPSHOT</version>
   </parent>
 

@@ -5,29 +5,25 @@
   <modelVersion>4.0.0</modelVersion>
   <parent>
     <groupId>com.github.thxmasj.backend</groupId>
-    <artifactId>transport-kafka-parent</artifactId>
+    <artifactId>transport-kafka-libs</artifactId>
     <version>0.2.0-SNAPSHOT</version>
   </parent>
 
-  <artifactId>kafka-outbox</artifactId>
-  <description>The Kafka outbox: produces Kafka records from the transitions of the state machine, at least once</description>
+  <artifactId>kafka-functions</artifactId>
+  <description>Takes the Kafka records the Azure Functions host delivers to a custom handler into the Kafka inbox</description>
 
   <properties>
-    <java.module.name>com.github.thxmasj.backend.transport.kafka.outbox</java.module.name>
+    <java.module.name>com.github.thxmasj.backend.transport.kafka.functions</java.module.name>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>com.github.thxmasj.backend</groupId>
-      <artifactId>kafka-common</artifactId>
+      <artifactId>kafka-inbox</artifactId>
     </dependency>
     <dependency>
       <groupId>com.github.thxmasj.backend</groupId>
-      <artifactId>transport-outbox</artifactId>
-    </dependency>
-    <dependency>
-      <groupId>org.apache.kafka</groupId>
-      <artifactId>kafka-clients</artifactId>
+      <artifactId>http-inbox</artifactId>
     </dependency>
     <dependency>
       <groupId>com.github.thxmasj.backend</groupId>
