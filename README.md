@@ -180,6 +180,10 @@ new NettyHttpServer(stateMachine, httpInbox)
     .listen(port);
 ```
 
+Filters see a request in the order they are added, and the host calls the custom handler on localhost without
+credentials. So add the `KafkaTriggerFilter` before any filter which authenticates, rejects or rewrites requests, or
+the invocations don't reach it as the host sent them.
+
 An application with no HTTP requests of its own gives the server `HttpInbox.of(List.of())`. The module requires
 `com.github.thxmasj.backend.transport.kafka.functions`, and the artifact is `kafka-functions`.
 

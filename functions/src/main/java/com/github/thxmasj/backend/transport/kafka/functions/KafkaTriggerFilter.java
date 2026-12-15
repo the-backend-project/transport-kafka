@@ -35,6 +35,9 @@ import tools.jackson.databind.json.JsonMapper;
 ///     .listen(port);
 /// ```
 ///
+/// Filters see a request in the order they are added, and the host calls the custom handler without credentials, so
+/// the filter is added before any filter which authenticates, rejects or rewrites requests.
+///
 /// The records are processed as the consumer processes those it polls: parsed, routed and deduplicated by the inbox,
 /// each in a transaction of the state machine, the records of a partition in order and the partitions in parallel. The
 /// host delivers a record at least once, as the consumer does, and a record delivered again gets the outcome of the
