@@ -1,11 +1,11 @@
 ---
 name: fix
-description: Start work on a GitHub issue of the repository of the-backend-project that the checkout belongs to. Use when the user says "Fix #N" (or invokes /fix N) — assigns the issue to the user and moves it to In Progress on the project board (if they have write access), names the branch of the worktree it was started in after the issue and bases it on main, or, if the issue was worked on before, asks once whether to continue that work or start over, asks for confirmation of the plan unless the task is trivial, brings the documentation in line with the change, syncs with main, and opens a PR when the fix is complete.
-argument-hint: <issue-number>
+description: Start work on a GitHub issue of the repository of the-backend-project that the checkout belongs to. Use when the user says "Fix #N" or "Fix <repo>#N" (or invokes /fix N or /fix <repo>#N) — if the issue belongs to another repository than the checkout, offers to move it to the checkout's repository and stops if the user declines, assigns the issue to the user and moves it to In Progress on the project board (if they have write access), names the branch of the worktree it was started in after the issue and bases it on main, or, if the issue was worked on before, asks once whether to continue that work or start over, asks for confirmation of the plan unless the task is trivial, brings the documentation in line with the change, syncs with main, and opens a PR when the fix is complete.
+argument-hint: <issue-number> | <repo>#<issue-number>
 ---
 
-Start work on the issue whose number the user gave, as in `/fix N` or "Fix #N". Below, N
-stands for that number.
+Start work on the issue the user named, as in `/fix N` or "Fix #N". Below, N stands
+for the issue's number.
 
 The skill works on any repository of the organization `the-backend-project`, the
 one whose checkout it runs in; the board is the organization's project 1 ("The
@@ -19,8 +19,9 @@ git remote -v
 
 The remote whose URL points to `github.com/the-backend-project/<name>` is `<base>`
 below (usually `origin`, or `upstream` in a fork), and `the-backend-project/<name>`
-is `<repo>`. If no remote points to the organization, the checkout is a fork: look
-up the repository it was forked from with
+is `<repo>`, whether the URL is HTTPS or SSH, and without a trailing `.git`. If
+no remote points to the organization, the checkout is a fork: look up the
+repository it was forked from with
 `gh repo view <fork-owner>/<fork-name> --json parent --jq '.parent.owner.login + "/" + .parent.name'`,
 with the fork's owner and name from `git remote -v`, and add it as `upstream`:
 `git remote add upstream https://github.com/<repo>.git`. Then:
@@ -37,6 +38,14 @@ variable (see step 4).
   board and push branches to the repo. Branches are pushed to `<base>`.
 - With less, the user works from a fork: skip steps 3 and 4 and say so. Branches
   are pushed to the fork (usually `origin`).
+
+The user names the issue as GitHub writes references: `N` or `#N` for an issue
+of `<repo>`, `<other>#N` for one of the repository `the-backend-project/<other>`,
+`the-backend-project/<other>#N`, or the issue's URL. The repository it names,
+`<repo>` for a bare number, is `<issue-repo>` below. If it names a repository of
+another owner, or a URL that isn't an issue's, stop and tell the user: the skill
+only works on the issues of the organization. Step 1 checks that the issue
+belongs to `<repo>`.
 
 Some steps name files, scripts and skills that only some repositories have, such as
 `backend`'s `docs/modules.md` or `/serve-docs`. Follow those steps where the
@@ -60,7 +69,9 @@ repository has what they name, and skip them where it doesn't. The repository's
    the same time. Ask them to start you again in a worktree, created with Air's
    worktree option or by hand from the main checkout, in a directory outside it
    (see "Worktrees" in
-   https://github.com/the-backend-project/agents#worktrees):
+   https://github.com/the-backend-project/agents#worktrees). If they named the
+   issue with another repository than `<repo>`, tell them to create it from a
+   checkout of that repository instead:
 
    ```sh
    git fetch <base>
@@ -85,6 +96,56 @@ repository has what they name, and skip them where it doesn't. The repository's
    parent of the `--git-common-dir` above), tell the user the same reasons and
    that they can move it with `git worktree move`, from the main checkout, once
    no agent works in it. Then go on there.
+
+   Then check the issue, before you change anything:
+
+   ```sh
+   gh issue view N --repo <issue-repo> --json url,title,state,assignees,labels,milestone,closedByPullRequestsReferences
+   ```
+
+   - If there is no such issue, stop and tell the user, and ask them to name it
+     with its repository, as in `backend#N`, if it belongs to another one. The
+     board is shared by all the repositories of the organization, so an issue on
+     it may be of any of them.
+   - If its `url` is of another repository than `<repo>` (compare the names
+     without regard to case; GitHub follows an issue that was transferred), the
+     issue and the worktree belong to different repositories, as when JetBrains
+     Air made the worktree from the project the session was started from, before
+     it saw the prompt. If the issue is closed, or the user can't write to
+     `<repo>` (see `viewerPermission` above) and so can't move the issue, stop
+     and tell the user which repository the issue belongs to. Otherwise tell
+     the user which repository the issue belongs to, by its URL and title,
+     and which one the worktree is of, and ask them a single question, with the
+     agent's tool for asking the user questions if it has one, whether to move
+     the issue to `<repo>`, as for an issue about a skill or convention that the
+     repositories copy from `agents` but was opened in one of them. Say in the
+     question that GitHub drops the labels and the milestone that `<repo>`
+     doesn't have, and, if anyone other than the user `gh` is logged in as is
+     assigned or the issue has linked pull requests, that work on it may have
+     started in its repository, so that stopping is likely the right answer.
+     - **Move it**: transfer the issue, with `<issue-repo>` and N taken from
+       its `url`:
+
+       ```sh
+       gh issue transfer N <repo> --repo <issue-repo>
+       ```
+
+       It prints the issue's new URL. The issue gets a new number in `<repo>`,
+       its number from now on: N below. Tell the user the new URL, and which of
+       the labels and milestone printed above it lost, if any, as
+       `gh issue view N --repo <repo> --json labels,milestone` shows. If the
+       transfer fails, for example because the user can't write to both
+       repositories, stop and tell the user why.
+     - **Don't move it**: stop and change nothing. The user starts the agent
+       again in a worktree of the issue's repository; with Air, from a project
+       that is a checkout of that repository.
+   - Otherwise, if the user gave a bare number, `N` or `#N`, it may have been
+     meant for another repository than the worktree's, since a number names an
+     issue in every repository. Ask the user whether the issue, by its URL and
+     title, is the one they meant, and change nothing until they answer. If it
+     isn't, stop and ask them to name it with its repository, as in `backend#N`.
+     When they named the repository, or the worktree is already on a branch for
+     the issue (`issue-N-*`), there is nothing to confirm.
 
    Then look for earlier work on the issue: worktrees, branches, here or only on
    a remote, and pull requests.
