@@ -163,7 +163,8 @@ The modules work in a native image. They carry the reachability metadata `kafka-
 configuration and the plain-text protocol, in `META-INF/native-image`: without it, a native image fails to create the
 consumer or the producer. `bin/native-test.sh` builds the application of `native-test` as a native image, which sends
 a record by the outbox and consumes it by the inbox, and CI runs it. Other configurations, e.g. SASL or compression,
-aren't tested, and may need more metadata. `kafka-functions` carries no metadata of its own, as it reads the
+aren't tested, and may need more metadata. That includes SASL `PLAIN` over TLS, which the application's own clients
+use on Azure Event Hubs. `kafka-functions` carries no metadata of its own, as it reads the
 invocations with Jackson's tree model, without reflection, but `native-test` doesn't run it.
 
 ## Records delivered by the Azure Functions host
@@ -206,8 +207,12 @@ An application with no HTTP requests of its own gives the server `HttpInbox.of(L
   `"keyDataType": "string"`.
 
 By default the host commits the offsets of an invocation that failed, and the records are lost, unlike with the
-consumer. To have it deliver them again until they are processed, as the consumer does, turn that off and retry
-without end in `host.json`:
+consumer. [deploy-azure](https://github.com/the-backend-project/deploy-azure) generates the functions and the settings
+of the host which have it deliver them again, from its `kafkaTriggers` configuration, each function consuming an event
+hub of Azure Event Hubs (see
+[Kafka on Event Hubs](https://github.com/the-backend-project/deploy-azure#kafka-on-event-hubs) in its README). In other
+deployments, to have the host deliver the records again until they are processed, as the consumer does, turn that off
+and retry without end in `host.json`:
 
 ```json
 {
@@ -250,6 +255,11 @@ e.g. `orders/function.json`:
   }
 }
 ```
+
+On Event Hubs, as deploy-azure generates it, the trigger has these settings besides those above:
+`"protocol": "saslSsl"`, `"authenticationMode": "plain"`, `"username": "$ConnectionString"`, and the connection string
+of an authorization rule on the namespace as the `"password"`, e.g. `"%EVENTHUBS_CONNECTION_STRING%"` from an app
+setting. The `brokerList` is the namespace's Kafka endpoint, `<namespace>.servicebus.windows.net:9093`.
 
 `commitOnFailure` and `maxRetries` are settings of version 4.3.0 of the Kafka extension, in the extension bundle 4.x,
 which aren't in Microsoft's documentation yet. They are read in
