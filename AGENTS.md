@@ -55,7 +55,10 @@ is missing.
 
 - `/fix N` takes issue N from the board to a pull request, following the conventions above. See
   [The `/fix` skill](https://github.com/the-backend-project/agents#the-fix-skill).
-- `/fix` and this part of `AGENTS.md` are copied from
+- `/release [V]` releases the repository's library to GitHub Packages, as version V or one it proposes from the changes,
+  raises `main` to the next snapshot and opens issues in the repositories that have to adapt. See
+  [The `/release` skill](https://github.com/the-backend-project/agents#the-release-skill).
+- `/fix`, `/release` and this part of `AGENTS.md` are copied from
   [the-backend-project/agents](https://github.com/the-backend-project/agents), and a check fails when a copy differs.
   Change them there, not in a copy.
 <!-- END shared conventions -->
