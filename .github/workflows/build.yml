@@ -25,20 +25,18 @@ jobs:
         run: bin/start-mssql.sh
       - name: Start Kafka
         run: bin/start-kafka.sh
-      # Writes a settings.xml with the server github, whose credentials are the token of the job
-      - name: Set up Java
-        uses: actions/setup-java@v6
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-          cache: maven
-          server-id: github
-          server-username: GITHUB_ACTOR
-          server-password: GITHUB_TOKEN
+      # Restores the Maven repository of the build, which a step after the build saves, and writes a settings.xml with
+      # the server github, whose credentials are the token of the job (see "Maven in CI" in the README of
+      # the-backend-project/agents)
+      - name: Set up Maven
+        uses: the-backend-project/agents/.github/actions/set-up-maven@main
       - name: Build and test
         run: mvn -B verify -Daether.artifactResolver.postProcessor.trustedChecksums.failIfMissing=true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Only on main and after the build succeeded, and only when the poms changed, as a cache is never overwritten
+      - name: Save the Maven repository
+        uses: the-backend-project/agents/.github/actions/save-maven-repository@main
       # Quick build mode (-Ob), as this only checks that the image runs
       - name: Build and run the native image
         run: NATIVE_IMAGE_OPTS=-Ob bin/native-test.sh

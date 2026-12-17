@@ -11,16 +11,11 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v7
-      # server-id writes a settings.xml with the credentials of the repository github, which the root pom reads the
+      # set-up-maven writes a settings.xml with the credentials of the repository github, which the root pom reads the
       # backend libraries from and deploys to. It takes them from the environment variables GITHUB_ACTOR and
-      # GITHUB_TOKEN by default.
-      - name: Set up JDK 25
-        uses: actions/setup-java@v6
-        with:
-          java-version: '25'
-          distribution: 'temurin'
-          cache: maven
-          server-id: github
+      # GITHUB_TOKEN. It restores the Maven repository of the build, which the workflow Build saves.
+      - name: Set up Maven
+        uses: the-backend-project/agents/.github/actions/set-up-maven@main
       # Modules depending on each other at a release version are subject to trusted checksum verification, but their
       # checksums can not be known in advance. Missing checksums are therefore allowed during deploy, while checksum
       # mismatches still fail the build.
