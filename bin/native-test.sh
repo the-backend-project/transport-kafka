@@ -1,7 +1,8 @@
 #!/bin/sh
 # Builds the application of native-test as a native image, in the GraalVM container, and runs it against the test
-# database and the Kafka broker (bin/start-mssql.sh and bin/start-kafka.sh), which it reaches on the host's network. It
-# fails unless the record sent by the Kafka outbox is consumed by the Kafka inbox. Build the jars first:
+# database and the Kafka broker (bin/start-mssql.sh and bin/start-kafka.sh), which it reaches on the host's network: once
+# in plain text, and once logging in with SASL PLAIN over TLS, as on Azure Event Hubs. It fails unless the records sent
+# by the Kafka outbox are consumed by the Kafka inbox. Build the jars first:
 #
 #   mvn package -DskipTests
 #   bin/native-test.sh
@@ -25,3 +26,16 @@ docker run --rm \
   --volume "$PWD/modules/tests/native-test/target:/app" \
   --entrypoint /app/kafka-native-test \
   "$image"
+
+# With SASL PLAIN over TLS, on the broker's other port, with the password of the user $ConnectionString there. The
+# clients trust the broker's certificate by the default trust store, as they trust Event Hubs', which the system
+# properties point to the broker's trust store.
+docker cp --quiet kafka:/etc/kafka/secrets/truststore.p12 modules/tests/native-test/target/kafka-truststore.p12
+docker run --rm \
+  --network=host \
+  --volume "$PWD/modules/tests/native-test/target:/app" \
+  --env KAFKA_BOOTSTRAP_SERVERS=localhost:19093 \
+  --env 'KAFKA_SASL_PASSWORD=Endpoint=sb://localhost/;SharedAccessKeyName=native-test;SharedAccessKey=kafka-test' \
+  --entrypoint /app/kafka-native-test \
+  "$image" \
+  -Djavax.net.ssl.trustStore=/app/kafka-truststore.p12 -Djavax.net.ssl.trustStorePassword=changeit

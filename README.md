@@ -160,12 +160,16 @@ The state diagram of an outbox request:
 ## Native images
 
 The modules work in a native image. They carry the reachability metadata `kafka-clients` needs with the default
-configuration and the plain-text protocol, in `META-INF/native-image`: without it, a native image fails to create the
-consumer or the producer. `bin/native-test.sh` builds the application of `native-test` as a native image, which sends
-a record by the outbox and consumes it by the inbox, and CI runs it. Other configurations, e.g. SASL or compression,
-aren't tested, and may need more metadata. That includes SASL `PLAIN` over TLS, which the application's own clients
-use on Azure Event Hubs. `kafka-functions` carries no metadata of its own, as it reads the
-invocations with Jackson's tree model, without reflection, but `native-test` doesn't run it.
+configuration, in plain text, and logging in with SASL `PLAIN` over TLS, as the clients do on Azure Event Hubs
+(`security.protocol` `SASL_SSL`, `sasl.mechanism` `PLAIN` and the `PlainLoginModule` in `sasl.jaas.config`, with the
+user `$ConnectionString` and the connection string of an authorization rule as the password), in
+`META-INF/native-image`: without it, a native image fails to create the consumer or the producer. The broker's
+certificate is checked against the default trust store, which a native image takes from the JDK it was built with.
+`bin/native-test.sh` builds the application of `native-test` as a native image, which sends records by the outbox and
+consumes them by the inbox, in plain text and then with SASL `PLAIN` over TLS, and CI runs it. Other configurations,
+e.g. other SASL mechanisms, such as `OAUTHBEARER` for a managed identity, or compression, aren't tested, and may need
+more metadata. `kafka-functions` carries no metadata of its own, as it reads the invocations with Jackson's tree model,
+without reflection, but `native-test` doesn't run it.
 
 ## Records delivered by the Azure Functions host
 
@@ -270,7 +274,8 @@ invocations written as the host's source code writes them, not against a running
 ## Building and testing
 
 The tests need SQL Server on port 11433, started by `bin/start-mssql.sh`, and a Kafka broker in KRaft mode on port
-19092, started by `bin/start-kafka.sh`, both with Docker or Podman:
+19092, started by `bin/start-kafka.sh`, both with Docker or Podman. The broker also listens on port 19093 with SASL
+`PLAIN` over TLS, with a certificate generated when it starts, for `bin/native-test.sh`:
 
 ```sh
 bin/start-mssql.sh
