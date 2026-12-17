@@ -129,7 +129,10 @@ the commit whose build was checked and starts the notes at the last release.
    with the new `<sha>` once it is merged. List the pull requests still open
    against `main`, `gh pr list --repo <repo> --base main --state open`, and tell
    the user about any that look meant for this release. Don't release without one
-   the user asked for.
+   the user asked for. A pull request that raises the version, titled "Raise the
+   version to ...", isn't one: the release sets the version of the poms from its
+   tag, whatever `main` has. Don't merge it first. Step 3 checks the version on
+   `main`, and step 6 closes a raise that the release makes stale.
 
    Then check that the build of `<sha>` passed. The rulesets of `main` take only
    pull requests, which must pass the repository's required checks with their
@@ -179,6 +182,21 @@ the commit whose build was checked and starts the notes at the last release.
    as numbers part by part (`0.10.0` is higher than `0.9.0`), not the first in the
    list, which is ordered by date: a patch of an older line, such as `0.5.2` made
    after `0.6.0`, comes first there.
+
+   After a release, step 6 raises `main` to the next snapshot, so the version on
+   `main` should be a snapshot above the last release, such as `0.7.0-SNAPSHOT`
+   after `0.6.0`. If it doesn't end in `-SNAPSHOT`, or without `-SNAPSHOT` it isn't
+   higher than the last release, as `0.6.0-SNAPSHOT` after `0.6.0` isn't, the raise
+   after an earlier release wasn't merged. Tell the user, and look for it among the
+   open pull requests that raise the version:
+
+   ```sh
+   gh pr list --repo <repo> --state open --search "Raise the version to in:title" --json number,title,headRefName,url
+   ```
+
+   Name what it prints, or say that there is none. Go on with the release: the
+   version on `main` doesn't go into it, and step 6 closes the raise once `main`
+   moves past it.
 
    List the pull requests merged since the last release from GitHub, not from the
    commit titles, which name the pull request only when it was squashed. Find the
@@ -289,17 +307,31 @@ the commit whose build was checked and starts the notes at the last release.
    `X.Y.Z`, the next snapshot S is `X.(Y+1).0-SNAPSHOT`, such as `0.7.0-SNAPSHOT`
    after `0.6.0`. Below, `<s>` is S in lower case, as in a branch name.
 
-   First look for a raise to S that exists already, such as from an earlier run of
-   the skill that stopped, or from someone else:
+   First look for the open pull requests that raise the version, to S or to any
+   other version, such as from an earlier run of the skill that stopped, from
+   someone else, or one left open after an earlier release (step 3):
+
+   ```sh
+   gh pr list --repo <repo> --state open --search "Raise the version to in:title" --json number,title,headRefName,isCrossRepository,url
+   ```
+
+   The search matches the words anywhere in the title, so take only those whose
+   title is "Raise the version to" followed by a version, and read the version from
+   it. Each raises the version to S, to a version below S, such as V itself or the
+   snapshot of V, which the release makes stale, or to one above S, such as the
+   next major version, which someone may mean to merge later and which this step
+   leaves alone. Note those below S: the end of this step closes them.
+
+   Then look for a branch for S:
 
    ```sh
    git branch --list raise-version-to-<s>
    git ls-remote --heads <base> raise-version-to-<s>
-   gh pr list --repo <repo> --state open --search "Raise the version to S in:title"
    ```
 
-   If an open pull request raises the version to S, skip the rest of this step and
-   name it. If only the branch exists, here or on `<base>`, ask the user whether to
+   If an open pull request raises the version to S, it is the pull request of S:
+   name it, and go on at the end of this step, which closes the stale raises. If
+   only the branch exists, here or on `<base>`, ask the user whether to
    continue it (`git switch raise-version-to-<s>`, after `git switch --track
    <base>/raise-version-to-<s>` if it is only on `<base>`) or to remove it.
 
@@ -320,7 +352,8 @@ the commit whose build was checked and starts the notes at the last release.
    it is already higher than V, as after a patch release, or already S, go back to
    the earlier branch with `git switch <previous-branch>`, or to the commit with
    `git switch --detach <commit>` from a detached HEAD, delete the new one with
-   `git branch -D raise-version-to-<s>`, skip the rest of this step and say so.
+   `git branch -D raise-version-to-<s>`, say so, and go on at the end of this step,
+   which closes the stale raises.
 
    Delete the branch the worktree was on only if it was made for this session: the
    branch `release-V` or `release` of step 1, or one an editor such as Air made
@@ -357,7 +390,35 @@ the commit whose build was checked and starts the notes at the last release.
    EOF
    ```
 
-   Say in the description which documentation changed, or that none needed to.
+   Say in the description which documentation changed, or that none needed to, and
+   name the stale raises it supersedes, as in "Supersedes #10, which raises the
+   version to 0.3.0-SNAPSHOT, released as 0.3.0." If the pull request of S existed
+   already, name them in a comment on it instead, with `gh pr comment <number>
+   --repo <repo> --body-file -`.
+
+   Last, close the stale raises noted above, the open pull requests that raise the
+   version to a version below S, once the pull request of S is open, or once you
+   found `main` already at S or above:
+
+   ```sh
+   gh pr close <number> --repo <repo> --comment "Superseded by #<new>: V is released, so main moves on to S."
+   ```
+
+   If there is no pull request of S, because `main` was already at S or above, say
+   in the comment instead that V is released and `main` is at its version, such as
+   "V is released, and main is already at S." Then delete the branch of each one you
+   closed, if the skill made it: one named `raise-version-to-<version>`, on
+   `<base>`, not on a fork (`isCrossRepository` is `false`). Delete it here too if
+   it is here and not checked out in a worktree (`git worktree list` shows the
+   branch of each):
+
+   ```sh
+   git push <base> --delete raise-version-to-<version>
+   git branch -D raise-version-to-<version>
+   ```
+
+   Leave a branch with any other name, or on a fork, as it is: it may be someone's,
+   with more on it than the raise. Name it in the report.
 
 7. **Open issues in the repositories that have to adapt.** This step needs
    judgement about what changed for whom, so read the pull requests of the release
@@ -416,7 +477,9 @@ the commit whose build was checked and starts the notes at the last release.
    ```
 
 8. **Report.** Tell the user the URL of the release, whether the package was
-   published, the URL of the pull request of the next snapshot, and the issues
+   published, the URL of the pull request of the next snapshot, the raises it
+   superseded and closed, with the branches you deleted and those you left and why,
+   the raises above S you left open, and the issues
    opened or commented on, each with its repository and URL. Name the repositories
    you looked at that needed no issue, and why. Give the absolute path of the
    worktree too: the pull request's review changes are made there, and the user
