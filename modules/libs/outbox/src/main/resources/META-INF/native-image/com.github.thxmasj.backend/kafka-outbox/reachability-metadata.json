@@ -1,7 +1,75 @@
 {
   "reflection": [
     {
+      "type": "java.security.AccessControlContext"
+    },
+    {
+      "type": "java.security.AccessController",
+      "methods": [
+        {
+          "name": "getContext",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "javax.security.auth.Subject",
+      "methods": [
+        {
+          "name": "callAs",
+          "parameterTypes": [
+            "javax.security.auth.Subject",
+            "java.util.concurrent.Callable"
+          ]
+        },
+        {
+          "name": "current",
+          "parameterTypes": []
+        },
+        {
+          "name": "doAs",
+          "parameterTypes": [
+            "javax.security.auth.Subject",
+            "java.security.PrivilegedExceptionAction"
+          ]
+        },
+        {
+          "name": "getSubject",
+          "parameterTypes": [
+            "java.security.AccessControlContext"
+          ]
+        }
+      ]
+    },
+    {
       "type": "org.apache.kafka.common.metrics.JmxReporter",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.kafka.common.security.authenticator.AbstractLogin$DefaultLoginCallbackHandler",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.kafka.common.security.authenticator.DefaultLogin",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
+      "type": "org.apache.kafka.common.security.authenticator.SaslClientCallbackHandler",
       "methods": [
         {
           "name": "<init>",
@@ -14,6 +82,15 @@
     },
     {
       "type": "org.apache.kafka.common.security.oauthbearer.DefaultJwtValidator"
+    },
+    {
+      "type": "org.apache.kafka.common.security.plain.PlainLoginModule",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
     },
     {
       "type": "org.apache.kafka.common.serialization.ByteArraySerializer",
@@ -43,6 +120,12 @@
   "resources": [
     {
       "glob": "kafka/kafka-version.properties"
+    },
+    {
+      "glob": "META-INF/services/javax.security.auth.spi.LoginModule"
+    },
+    {
+      "bundle": "sun.security.util.resources.security"
     }
   ]
 }

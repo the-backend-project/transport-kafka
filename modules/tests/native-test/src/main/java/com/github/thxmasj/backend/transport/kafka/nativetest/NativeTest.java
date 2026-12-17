@@ -32,6 +32,7 @@ import com.github.thxmasj.backend.transport.outbox.AtLeastOnce;
 import com.github.thxmasj.backend.transport.outbox.DispatchContext;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -43,7 +44,9 @@ import java.util.concurrent.TimeUnit;
 /// is placed and the second rejected. It exits with 0 when both have their outcomes, and with 1 if they haven't within
 /// a minute. Run against the test database, SQL Server on port 11433 (bin/start-mssql.sh), and the Kafka broker on port
 /// 19092 (bin/start-kafka.sh), or those of the environment variables `DATABASE_HOST`, `DATABASE_PORT` and
-/// `KAFKA_BOOTSTRAP_SERVERS`.
+/// `KAFKA_BOOTSTRAP_SERVERS`. With `KAFKA_SASL_PASSWORD` the producer and the consumer log in with SASL `PLAIN` over
+/// TLS, as on Azure Event Hubs, as the user `$ConnectionString` with that password, e.g. the connection string of an
+/// authorization rule.
 public final class NativeTest {
 
   enum States implements State {
@@ -51,7 +54,7 @@ public final class NativeTest {
   }
 
   static final String topic = "native-test-" + UUID.randomUUID();
-  static final String bootstrapServers = env("KAFKA_BOOTSTRAP_SERVERS", "localhost:19092");
+  static final Map<String, String> clientProperties = clientProperties();
 
   static final EventType<String, Void> OrderSubmitted = EventType.of(
       "Order submitted", UUID.fromString("0d4c8e2a-6b1f-4a93-b7e5-3f9a1c6d2e84"), DataType.string(), DataType.none()
@@ -60,7 +63,7 @@ public final class NativeTest {
       "Order placed", UUID.fromString("5a2e7c9b-1d4f-4e86-a3b0-8c6f2d1e9a57"), DataType.string(), DataType.none()
   );
 
-  static final KafkaOutboxProducer producer = new KafkaOutboxProducer(Map.of("bootstrap.servers", bootstrapServers));
+  static final KafkaOutboxProducer producer = new KafkaOutboxProducer(clientProperties);
 
   static final AtLeastOnce<KafkaRecord<String>> SendOrder = KafkaOutbox.atLeastOnce(DataType.string())
       .producer(producer)
@@ -124,11 +127,7 @@ public final class NativeTest {
              .createSchema(new DataSourceBuilder(database, config("testadmin", "Please_hide_me_too!")).build(), "Test")
              .listener(listener)
              .build();
-         var consumer = new KafkaInboxConsumer(stateMachine, inbox, Map.of(
-             "bootstrap.servers", bootstrapServers,
-             "group.id", "native-test-" + UUID.randomUUID(),
-             "auto.offset.reset", "earliest"
-         )).start()) {
+         var consumer = new KafkaInboxConsumer(stateMachine, inbox, consumerProperties()).start()) {
       stateMachine.onEvent(EventTrigger.trigger(OrderSubmitted, Customer), "order 1").next().block(Duration.ofSeconds(30));
       stateMachine.onEvent(EventTrigger.trigger(OrderSubmitted, Customer), "something else").next().block(Duration.ofSeconds(30));
       boolean done = placed.await(60, TimeUnit.SECONDS) && rejected.await(60, TimeUnit.SECONDS);
@@ -138,6 +137,30 @@ public final class NativeTest {
       producer.close();
     }
     System.exit(exitCode);
+  }
+
+  /// The properties of the producer and the consumer: the bootstrap servers, and SASL `PLAIN` over TLS as on Event Hubs
+  /// if there is a password.
+  private static Map<String, String> clientProperties() {
+    var properties = new HashMap<String, String>();
+    properties.put("bootstrap.servers", env("KAFKA_BOOTSTRAP_SERVERS", "localhost:19092"));
+    String password = System.getenv("KAFKA_SASL_PASSWORD");
+    if (password != null) {
+      properties.put("security.protocol", "SASL_SSL");
+      properties.put("sasl.mechanism", "PLAIN");
+      properties.put(
+          "sasl.jaas.config",
+          "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"" + password + "\";"
+      );
+    }
+    return Map.copyOf(properties);
+  }
+
+  private static Map<String, String> consumerProperties() {
+    var properties = new HashMap<>(clientProperties);
+    properties.put("group.id", "native-test-" + UUID.randomUUID());
+    properties.put("auto.offset.reset", "earliest");
+    return properties;
   }
 
   private static String env(String name, String defaultValue) {
