@@ -1,0 +1,8 @@
+# Groups the notes that GitHub generates for a release by the labels of the pull requests: the breaking ones first,
+# which a repository that uses the library has to adapt to (see "Releasing" in the README of the-backend-project/agents).
+changelog:
+  categories:
+    - title: Breaking changes
+      labels: [ breaking ]
+    - title: Other changes
+      labels: [ "*" ]

@@ -1,6 +1,6 @@
 ---
 name: release
-description: Release the library of a repository of the-backend-project to GitHub Packages, and open issues in the repositories that have to adapt. Use when the user says "/release", "/release 0.6.0", "Release 0.6.0" or "Make a release".
+description: Release the library of a repository of the-backend-project to GitHub Packages, by starting its workflow Release, and report the release, the package and the issues opened in the repositories that use it. Use when the user says "/release", "/release 0.6.0", "Release 0.6.0" or "Make a release".
 argument-hint: <version>
 ---
 
@@ -8,17 +8,21 @@ Release the library of the repository whose checkout the skill runs in, as in
 `/release` or `/release 0.6.0`. Below, V stands for the version to release, such as
 `0.6.0`.
 
-A release is a GitHub release whose tag is the version, without a `v`. Creating it
-starts the repository's workflow `maven-deploy.yml`, which sets the version of the
-poms to the tag and publishes the library to GitHub Packages. GitHub Packages
-doesn't replace a version that has been published, so a release can't be taken
-back: a wrong one is followed by the next version. That is why the skill stops for
-confirmation before it creates the release.
+The repository's workflow `release.yml` makes the release, by hand or on a
+schedule, with the reusable workflow `release.yml` of
+`the-backend-project/agents` (see "Releasing" in its README). It releases the last
+commit of `main`, if a pull request other than a sync of the shared files was
+merged since the last release and the commit's build passed. It takes the next
+minor version below 1.0.0 if one of those pull requests has the label `breaking`,
+and the next patch version otherwise, or the version it is given. It creates the
+release, waits for `maven-deploy.yml` to publish the package, and opens an issue
+in each repository of the organization that uses the library. The skill starts
+it, first as a dry run that creates nothing, and reports what it did. It changes
+nothing in the checkout it runs in.
 
-The poms on `main` keep the version `0-SNAPSHOT`, which never changes: the
-version of a release comes from its tag only. (It starts with a digit, as `javac`
-takes the version of a module only then.) So there is no version to raise on
-`main` after a release, and the skill changes nothing in the checkout it runs in.
+GitHub Packages doesn't replace a version that has been published, so a release
+can't be taken back: a wrong one is followed by the next version. That is why the
+skill stops for confirmation after the dry run.
 
 Find out once which repository it is and what the user can do:
 
@@ -33,291 +37,94 @@ below (usually `origin`), and `the-backend-project/<name>` is `<repo>`. Then:
 gh repo view <repo> --json viewerPermission --jq .viewerPermission
 ```
 
-Only `WRITE`, `MAINTAIN` or `ADMIN` can create a release. With less, or if no
+Only `WRITE`, `MAINTAIN` or `ADMIN` can start the workflow. With less, or if no
 remote points to the organization, stop and tell the user that someone who can
 write to the repository has to make the release.
 
 Write the repository's name, the version and the other values into each command,
-as in `gh release list --repo the-backend-project/backend ...`, rather than keeping
-them in shell variables or passing them with command substitution (`$(...)`).
-Agents ask before running commands that use them, even ones the project's settings
-allow. The repository's `AGENTS.md`, where there is one, says how to build it, and
-its contributing guide or README may describe releases too, such as `backend`'s
-`CONTRIBUTING.md` ("Making a release"). Follow what they add, but where they differ
-from the steps below, the steps win: a guide's own command for the release, such
-as `gh release create ... --target main`, doesn't replace step 3's, which releases
-the commit whose build was checked and starts the notes at the last release.
+as in `gh workflow run release.yml --repo the-backend-project/backend ...`, rather
+than keeping them in shell variables or passing them with command substitution
+(`$(...)`). Agents ask before running commands that use them, even ones the
+project's settings allow.
 
-1. **Check what is to be released.** Fetch the branches and tags:
+1. **Check that the repository releases with the workflow.**
 
    ```sh
-   git fetch <base> --tags
-   git rev-parse <base>/main
+   gh workflow view release.yml --repo <repo>
    ```
 
-   The printed commit is the one to release, written `<sha>` below. Check that the
-   repository publishes a library the way this skill expects, before anything else:
+   If there is no such workflow, the repository hasn't been set up for releases
+   yet: stop and tell the user, with a pointer to "Releasing" in the README of
+   `the-backend-project/agents`.
+
+   If the user named pull requests or issues that the release must have, check
+   that each is merged into `main`: `gh pr view <number> --repo <repo> --json
+   state,mergedAt`, and for an issue the pull requests that closed it,
+   `gh issue view <number> --repo <repo> --json closedByPullRequestsReferences`.
+   A pull request of another repository isn't part of this release: tell the user.
+   Don't start the workflow before those the user asked for are merged.
+
+2. **Start a dry run.** It does the checks and shows the version, the notes and
+   the issues the release would make, but creates nothing:
 
    ```sh
-   git ls-tree --name-only <sha> -- pom.xml .github/workflows/maven-deploy.yml
+   gh workflow run release.yml --repo <repo> -f dry-run=true -f version=V
    ```
 
-   If it doesn't print both files, the repository has no library to release, or
-   publishes it another way: stop, and tell the user what is missing. Don't create a
-   release there, since a release and its tag are public as soon as they exist.
-
-   The release's workflow runs Maven on `<sha>` after the release, when it can't be
-   taken back, so check now that Maven can read every pom of `<sha>`, in a worktree
-   of its own, which the checkout you are in may not match, and remove it again:
+   Leave out `-f version=V` if the user gave no version. Then find the run, which
+   may take a few seconds to appear, and wait for it:
 
    ```sh
-   git worktree add --detach <scratch-dir>/<repository>-<sha> <sha>
-   mvn -B -q validate -f <scratch-dir>/<repository>-<sha>/pom.xml
-   git worktree remove --force <scratch-dir>/<repository>-<sha>
-   ```
-
-   `<scratch-dir>` is a directory for temporary files outside the checkout. If
-   Maven fails, stop before releasing and tell the user why. A project whose
-   parent or dependencies come from GitHub Packages, such as a pom whose `<parent>`
-   is `backend-parent`, needs a token for it: in a sandbox the kit
-   [github-packages](https://github.com/the-backend-project/agents#reading-from-github-packages),
-   outside one a `settings.xml` with the credentials of the repository the pom
-   names. Maven then fails with `401 Unauthorized`.
-
-   If the user
-   named pull requests or issues that the release must have, check that each is in
-   `<sha>`, not only merged: one merged after the fetch is merged, but not in
-   `<sha>`. For an issue, find the pull requests that closed it:
-
-   ```sh
-   gh issue view <number> --repo <repo> --json closedByPullRequestsReferences --jq '.closedByPullRequestsReferences[].url'
-   ```
-
-   A pull request of another repository isn't part of this release: tell the user,
-   and don't count it as the issue's fix. Then find the commit that merged each
-   pull request, by its number or the URL printed above, and check that it is an
-   ancestor of `<sha>`:
-
-   ```sh
-   gh pr view <number-or-url> --repo <repo> --json state,mergeCommit --jq '.state + " " + .mergeCommit.oid'
-   git merge-base --is-ancestor <merge-commit> <sha>
-   ```
-
-   The second exits with 0 if it is. If it doesn't, because the pull request isn't
-   merged, or was merged after the fetch, fetch again and start this step over
-   with the new `<sha>` once it is merged. List the pull requests still open
-   against `main`, `gh pr list --repo <repo> --base main --state open`, and tell
-   the user about any that look meant for this release. Don't release without one
-   the user asked for.
-
-   Then check that the build of `<sha>` passed. The rulesets of `main` take only
-   pull requests, which must pass the repository's required checks with their
-   branch up to date with `main`, so the required checks of the pull request that
-   made `<sha>` are the build of its code. Find that pull request, the one whose
-   merge commit is `<sha>`, and its required checks:
-
-   ```sh
-   gh api repos/<repo>/commits/<sha>/pulls --jq '.[] | select(.merge_commit_sha == "<sha>") | "\(.number) \(.title)"'
-   gh pr checks <number> --repo <repo> --required
-   ```
-
-   Don't take another pull request that contains `<sha>`, such as one whose branch
-   merged `main` after `<sha>`: its checks built other code.
-
-   Every required check must have passed, or been skipped. Don't take the runs of
-   `<sha>` on `main` for the build instead: which of them build the code differs
-   between repositories, and some, such as a deploy of the documentation, don't.
-   Stop and ask the user if there is no such pull request, as when someone pushed
-   to `main` past the rules, or if the pull request has no required checks.
-
-   A run on `main` can still show that something is wrong with `<sha>`, so list
-   them too:
-
-   ```sh
-   gh run list --repo <repo> --commit <sha> --json databaseId,workflowName,event,status,conclusion
-   ```
-
-   Wait for a run that is still going, with `gh run watch <id> --repo <repo>
-   --exit-status`, given a timeout longer than the run takes, since the agent may
-   stop a command after a few minutes and leave you without its exit status, or by
-   checking `gh run view <id> --repo <repo> --json status,conclusion` until its
-   status is `completed`. If a run failed, stop and tell the user: a release is made from
-   a commit whose build passed. Don't release from another commit than `<sha>`
-   without asking.
-
-2. **Choose the version.** Find the last release:
-
-   ```sh
-   gh release list --repo <repo> --exclude-drafts --exclude-pre-releases --limit 1000 --json tagName,publishedAt
-   ```
-
-   Pass `--limit`, since `gh release list` lists only the 30 newest otherwise. The
-   last release is the one with the highest version among the tags, compared
-   as numbers part by part (`0.10.0` is higher than `0.9.0`), not the first in the
-   list, which is ordered by date: a patch of an older line, such as `0.5.2` made
-   after `0.6.0`, comes first there.
-
-   List the pull requests merged since the last release from GitHub, not from the
-   commit titles, which name the pull request only when it was squashed. Find the
-   date of the commit where the last release and `<sha>` meet, which is the last
-   release's own commit unless it was made on another branch, as a patch of an
-   older line may be; the pull requests merged into `main` since; and the commits
-   of the release:
-
-   ```sh
-   git merge-base <last-tag> <sha>
-   git log -1 --format=%cI <merge-base>
-   gh pr list --repo <repo> --base main --state merged --search "merged:>=<date>" --limit 1000 --json number,title,mergeCommit
-   git rev-list <last-tag>..<sha>
-   ```
-
-   The release's pull requests are those whose `mergeCommit.oid` is among the
-   commits `git rev-list` prints, whichever way they were merged: the squash
-   commit, the merge commit, or the last of the rebased commits. The others were
-   merged after `<sha>`, or into a release before. With no release yet, leave out
-   `--search` and list the commits with `git rev-list <sha>`.
-
-   Read those pull requests. A change is breaking if a repository that uses the
-   library has to change to take the release: a public type, method, module or
-   artifact renamed, changed or removed, a default or a behaviour changed that
-   callers rely on, or a convention changed that another repository relies on,
-   where the repository documents such conventions, as `backend`'s
-   `docs/deployment.md` does.
-
-   Work out the version these changes call for, whether or not the user gave one:
-
-   - While below 1.0.0: the next minor version (`0.5.0` → `0.6.0`) if there is a
-     breaking change since the last release, and the next patch version (`0.5.0` →
-     `0.5.1`) otherwise.
-   - From 1.0.0: the next major version for a breaking change, the next minor
-     version for new features, and the next patch version for fixes only.
-   - With no release yet: `0.1.0`.
-
-   If the user gave no version, ask them, with the agent's tool for asking the user
-   questions if it has one, and propose that one. If they gave a version lower than
-   that one, such as a patch version for a breaking change, warn them, and ask
-   whether to go on with it or take the other, before step 3: a published version
-   can't be replaced. Either way, name the breaking changes you found, or say that
-   there are none, so the user can judge.
-
-   Check that the version chosen is higher than the last release and isn't taken,
-   by a tag or by a release, a draft included:
-
-   ```sh
-   git tag -l V
-   gh release view V --repo <repo> --json tagName,isDraft
-   ```
-
-   The first should print nothing, and the second fail with "release not found".
-
-3. **Confirm, then create the release.** Preview the notes GitHub generates from
-   the pull requests since the last release of step 2, written `<last-tag>`. This
-   creates nothing:
-
-   ```sh
-   gh api repos/<repo>/releases/generate-notes -f tag_name=V -f target_commitish=<sha> -f previous_tag_name=<last-tag> --jq .body
-   ```
-
-   Name `<last-tag>` here and below, so that the notes cover the changes of
-   the pull requests of step 2: on its own, GitHub may start them from
-   another release, such as a patch of an older line made later. With no release
-   yet, leave out `previous_tag_name` here and `--notes-start-tag` below.
-
-   Show the user the tag V, the commit `<sha>` with its title, the notes, and that
-   creating the release publishes V, which can't be replaced. Then stop and ask
-   the user to confirm, and don't go on until they do. If they want another
-   version or commit, go back to step 1 or 2.
-
-   Once confirmed, create the release on that commit, not on `main`, which may
-   have moved:
-
-   ```sh
-   gh release create V --repo <repo> --target <sha> --title V --generate-notes --notes-start-tag <last-tag>
-   ```
-
-   Where the repository has a `.github/release.yml`, GitHub groups the notes by the
-   labels it names.
-
-4. **Check that the package was published.** Find the run of `maven-deploy.yml`
-   that the release started, whose branch is the tag. It may take a few seconds to
-   appear:
-
-   ```sh
-   gh run list --repo <repo> --workflow maven-deploy.yml --event release --limit 3 --json databaseId,headBranch,status,conclusion
+   gh run list --repo <repo> --workflow release.yml --event workflow_dispatch --limit 3 --json databaseId,status,conclusion,createdAt,url
    gh run watch <id> --repo <repo> --exit-status
    ```
 
-   Wait for it as in step 1: a deploy of many modules can take longer than the
-   agent lets a command run.
+   Take the run created after you started it. Wait for it with a timeout longer
+   than the run takes, since the agent may stop a command after a few minutes:
+   it waits for the runs still going on the commit. Or check
+   `gh run view <id> --repo <repo> --json status,conclusion` until its status is
+   `completed`. Read what it found with `gh run view <id> --repo <repo> --log`:
+   the step Release prints the pull requests since the last release, the version,
+   the notes and each issue it would open, and ends with a report.
 
-   If it failed, read why with `gh run view <id> --repo <repo> --log-failed` and
-   stop: tell the user what failed, with the release's URL. A rerun, `gh run rerun
-   <id> --repo <repo> --failed`, helps only with a failure outside the code, such
-   as a network error, and only if nothing of V was published yet: GitHub Packages
-   refuses to replace what was, so a rerun of a deploy that failed part way, after
-   some modules were uploaded, fails again on the first of them. Look in the log of
-   the run (`gh run view <id> --repo <repo> --log`) for the lines in which Maven
-   uploaded an artifact of V, and propose a rerun, which the user has to agree to,
-   only if there are none. Otherwise, and for a failure in the code, V stays as it
-   is, and a fix goes on `main` for a release of the next version. Don't delete the
-   release or its tag without asking.
+   If the run failed, tell the user why, from the log. If it found nothing to
+   release, tell the user and stop. If the user gave a version lower than the
+   pull requests call for, the log warns: tell the user.
 
-5. **Open issues in the repositories that have to adapt.** This step needs
-   judgement about what changed for whom, so read the pull requests of the release
-   again (step 2) with each repository that uses the library in mind.
+3. **Confirm, then release.** Show the user the version, the commit with its
+   title, the pull requests labelled `breaking`, or that there are none, the notes
+   and the issues that would be opened, and that releasing publishes V, which
+   can't be replaced. Then stop and ask the user to confirm, and don't go on until
+   they do. The label decides the version, so if the user thinks a pull request
+   is labelled wrongly, they change its label, and you start over at step 2.
 
-   Find the repositories of the organization that depend on the library, among
-   those that aren't archived, with a `--limit` above their number, since only 30
-   are listed otherwise
-   (`gh repo list the-backend-project --no-archived --limit 1000 --json name`):
-
-   - As a Maven dependency: the `groupId` and `artifactId`s the release publishes,
-     in their poms, and the property that holds the version, such as
-     `backend.version`. Read each repository's root pom, which usually names
-     both:
-     `gh api repos/the-backend-project/<name>/contents/pom.xml -H "Accept: application/vnd.github.raw"`,
-     and the poms of its modules where the root pom doesn't, which
-     `gh api "repos/the-backend-project/<name>/git/trees/HEAD?recursive=1" --jq '.tree[].path | select(endswith("pom.xml"))'`
-     lists. Don't rely on `gh search code`, which misses most of the
-     organization's repositories.
-   - By the conventions they rely on, where the repository documents them, such
-     as those `backend`'s `docs/deployment.md` describes for deploy-azure.
-   - In their documentation, such as a README that names the repository or links
-     to its docs.
-
-   For each repository that depends on what the release changed, find whether an
-   open issue covers it already, such as one to raise the version that is still
-   open: `gh issue list --repo <dependent> --state open --search "<name> in:title"`
-   with the library's or repository's name. Then:
-
-   - If one does, comment on it with `gh issue comment <number> --repo <dependent>
-     --body-file -`, saying that V supersedes the version it names, and what V
-     changes for the repository.
-   - Otherwise open one, titled after what the repository has to do, such as
-     "Raise backend.version to 0.6.0, and read the new setting", with
-     `gh issue create --repo <dependent> --title "..." --body-file - <<'EOF'`.
-
-   Say in it which release it is, with its URL, what changed that the repository
-   uses, linking the pull requests, and how to adapt: the code, configuration or
-   documentation to change, as concretely as the pull requests allow. A release
-   without breaking changes for the repository still needs an issue to raise its
-   version where the repository pins the version and tests against it, such as in
-   a property like `backend.version`. Pass the text with `--body-file` and a quoted heredoc, never
-   with `--body` (see `AGENTS.md`).
-
-   Add each new issue to the [board](https://github.com/orgs/the-backend-project/projects/1)
-   as Todo, if the user has access to it. `item-add` prints the item's id, which
-   goes in place of `<item-id>` in a separate command:
+   Once confirmed, start the workflow with the version of the dry run, so that a
+   pull request merged since doesn't change it without the user seeing it:
 
    ```sh
-   gh project item-add 1 --owner the-backend-project \
-     --url https://github.com/<dependent>/issues/<number> --format json --jq .id
-   gh project item-edit --id <item-id> \
-     --project-id PVT_kwDOCtCyDc4An_-_ \
-     --field-id PVTSSF_lADOCtCyDc4An_-_zgfpLXU \
-     --single-select-option-id f75ad846
+   gh workflow run release.yml --repo <repo> -f version=V
    ```
 
-6. **Report.** Tell the user the URL of the release, whether the package was
-   published, and the issues opened or commented on, each with its repository and
-   URL. Name the repositories you looked at that needed no issue, and why.
+   Find the run and wait for it as in step 2. It also waits for the run of
+   `maven-deploy.yml` that publishes the package, which can take longer than the
+   agent lets a command run.
+
+   If its log shows another commit than the dry run's, as when a pull request was
+   merged in between, tell the user which pull requests that added.
+
+4. **Report.** From the log of the run, tell the user the URL of the release,
+   the run that published the package, and the issues opened or commented on,
+   each with its repository and URL. If the run failed, tell them why, with the
+   URL of the run. If publishing failed, the release stays: GitHub Packages
+   refuses to replace what was published, so a rerun of the run of
+   `maven-deploy.yml` (`gh run rerun <id> --repo <repo> --failed`), which the
+   user has to agree to, helps only with a failure outside the code, such as a
+   network error, and only if its log shows no artifact of V uploaded. Then no
+   issues were opened in the repositories that use the library: open them by
+   hand, or have the next release open them. Don't delete the release or its tag
+   without asking.
+
+   The workflow finds the repositories that use the library by their poms. Tell
+   the user to check whether a breaking change touches a convention that another
+   repository relies on without a Maven dependency, such as those `backend`'s
+   `docs/deployment.md` describes for deploy-azure, which the workflow can't see.
