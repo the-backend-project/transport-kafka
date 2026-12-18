@@ -15,8 +15,9 @@ doesn't replace a version that has been published, so a release can't be taken
 back: a wrong one is followed by the next version. That is why the skill stops for
 confirmation before it creates the release.
 
-The poms on `main` keep the version `main-SNAPSHOT`, which never changes: the
-version of a release comes from its tag only. So there is no version to raise on
+The poms on `main` keep the version `0-SNAPSHOT`, which never changes: the
+version of a release comes from its tag only. (It starts with a digit, as `javac`
+takes the version of a module only then.) So there is no version to raise on
 `main` after a release, and the skill changes nothing in the checkout it runs in.
 
 Find out once which repository it is and what the user can do:

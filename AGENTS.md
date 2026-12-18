@@ -56,7 +56,7 @@ is missing.
 - `/fix N` takes issue N from the board to a pull request, following the conventions above. See
   [The `/fix` skill](https://github.com/the-backend-project/agents#the-fix-skill).
 - `/release [V]` releases the repository's library to GitHub Packages, as version V or one it proposes from the changes,
-  and opens issues in the repositories that have to adapt. The poms on `main` keep the version `main-SNAPSHOT`, which a
+  and opens issues in the repositories that have to adapt. The poms on `main` keep the version `0-SNAPSHOT`, which a
   release doesn't change. See
   [The `/release` skill](https://github.com/the-backend-project/agents#the-release-skill).
 - `/fix`, `/release` and this part of `AGENTS.md` are copied from
