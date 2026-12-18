@@ -139,13 +139,9 @@ repository has what they name, and skip them where it doesn't. The repository's
      - **Don't move it**: stop and change nothing. The user starts the agent
        again in a worktree of the issue's repository; with Air, from a project
        that is a checkout of that repository.
-   - Otherwise, if the user gave a bare number, `N` or `#N`, it may have been
-     meant for another repository than the worktree's, since a number names an
-     issue in every repository. Ask the user whether the issue, by its URL and
-     title, is the one they meant, and change nothing until they answer. If it
-     isn't, stop and ask them to name it with its repository, as in `backend#N`.
-     When they named the repository, or the worktree is already on a branch for
-     the issue (`issue-N-*`), there is nothing to confirm.
+   - Otherwise go on without asking. A bare number, `N` or `#N`, means an issue
+     of `<repo>`, as GitHub reads it too: a user who means an issue of another
+     repository names it, as in `backend#N`.
 
    Then look for earlier work on the issue: worktrees, branches, here or only on
    a remote, and pull requests.
