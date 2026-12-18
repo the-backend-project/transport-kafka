@@ -1,0 +1,33 @@
+# Releases the library with the reusable workflow release.yml of the-backend-project/agents, every Monday if a pull
+# request was merged since the last release, or by hand from the Actions tab or with /release (see "Releasing" in the
+# README of the-backend-project/agents). It chooses the version by the label breaking of the pull requests, creates the
+# release, which starts maven-deploy.yml, and opens issues in the repositories that use the library.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, such as 0.7.0, or empty for the one the pull requests call for
+        default: ''
+      dry-run:
+        description: Only show what would be released
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  release:
+    uses: the-backend-project/agents/.github/workflows/release.yml@main
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      statuses: read
+      actions: read
+    with:
+      version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run || false }}
+    # The client id and private key of the organization's GitHub App, which creates the release and the issues
+    secrets: inherit
