@@ -286,3 +286,16 @@ mvn verify
 With the jars built, `bin/native-test.sh` checks the native image, and `bin/draw-diagrams.sh` draws the diagrams again
 after the inbox or outbox requests change. Reading the backend's libraries from GitHub Packages needs a token with
 `read:packages` in `~/.m2/settings.xml`, for the server `github`.
+
+## Releasing
+
+A release is a tag, such as `0.4.0`, with a GitHub release of it. The workflow [Release](.github/workflows/release.yml)
+makes it, with the shared workflow of
+[the-backend-project/agents](https://github.com/the-backend-project/agents#releasing): every Monday, if a pull request
+was merged since the last release, or when someone who can write to the repository starts it, from the Actions tab or
+with `/release`. Below 1.0.0 the version is the next minor version if one of the pull requests since the last release
+has the label `breaking`, which a pull request that a repository using the modules has to adapt to gets, with a section
+`## How to adapt`, and the next patch version otherwise. The workflow
+[Publish package to GitHub Packages](.github/workflows/maven-deploy.yml), which the release starts, then sets the
+version of the poms to the tag and publishes the modules, and the release opens an issue in each repository of the
+organization whose poms use them. The poms on `main` keep the version `0-SNAPSHOT`, which a release doesn't change.
