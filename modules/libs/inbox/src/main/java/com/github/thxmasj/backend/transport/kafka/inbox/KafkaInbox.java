@@ -103,7 +103,9 @@ public interface KafkaInbox {
   EventTrigger.Immediate<KafkaRecord<byte[]>, KafkaRecord<byte[]>, ?> trigger();
 
   /// Parses the value of a record as JSON of the type, and rejects a record without a value or with a value which isn't
-  /// JSON of the type. It uses Jackson's reflection, so in a native image the type needs reachability metadata.
+  /// JSON of the type. It only parses, as `HttpInbox.jsonParser(type)` does: Bean Validation constraints of the type,
+  /// e.g. `@NotNull`, aren't checked. It uses Jackson's reflection, so in a native image the type needs reachability
+  /// metadata.
   static <T> Function<KafkaRecord<byte[]>, Validated<T>> jsonParser(Class<T> type) {
     return parser(DataType.json(type));
   }
