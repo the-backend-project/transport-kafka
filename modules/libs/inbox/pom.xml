@@ -6,7 +6,7 @@
   <parent>
     <groupId>com.github.thxmasj.backend</groupId>
     <artifactId>transport-kafka-libs</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
+    <version>0-SNAPSHOT</version>
   </parent>
 
   <artifactId>kafka-inbox</artifactId>

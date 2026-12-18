@@ -1,12 +1,12 @@
 ---
 name: release
-description: Release the library of a repository of the-backend-project to GitHub Packages, raise main to the next snapshot, and open issues in the repositories that have to adapt. Use when the user says "/release", "/release 0.6.0", "Release 0.6.0" or "Make a release".
+description: Release the library of a repository of the-backend-project to GitHub Packages, and open issues in the repositories that have to adapt. Use when the user says "/release", "/release 0.6.0", "Release 0.6.0" or "Make a release".
 argument-hint: <version>
 ---
 
 Release the library of the repository whose checkout the skill runs in, as in
 `/release` or `/release 0.6.0`. Below, V stands for the version to release, such as
-`0.6.0`, and S for the next snapshot, such as `0.7.0-SNAPSHOT`.
+`0.6.0`.
 
 A release is a GitHub release whose tag is the version, without a `v`. Creating it
 starts the repository's workflow `maven-deploy.yml`, which sets the version of the
@@ -14,6 +14,11 @@ poms to the tag and publishes the library to GitHub Packages. GitHub Packages
 doesn't replace a version that has been published, so a release can't be taken
 back: a wrong one is followed by the next version. That is why the skill stops for
 confirmation before it creates the release.
+
+The poms on `main` keep the version `0-SNAPSHOT`, which never changes: the
+version of a release comes from its tag only. (It starts with a digit, as `javac`
+takes the version of a module only then.) So there is no version to raise on
+`main` after a release, and the skill changes nothing in the checkout it runs in.
 
 Find out once which repository it is and what the user can do:
 
@@ -40,36 +45,10 @@ allow. The repository's `AGENTS.md`, where there is one, says how to build it, a
 its contributing guide or README may describe releases too, such as `backend`'s
 `CONTRIBUTING.md` ("Making a release"). Follow what they add, but where they differ
 from the steps below, the steps win: a guide's own command for the release, such
-as `gh release create ... --target main`, doesn't replace step 4's, which releases
+as `gh release create ... --target main`, doesn't replace step 3's, which releases
 the commit whose build was checked and starts the notes at the last release.
 
-1. **Check that you were started in a worktree.** The pull request of step 6 needs a
-   branch, and the main checkout may hold the user's work in progress. Compare the
-   two directories git reports:
-
-   ```sh
-   git rev-parse --path-format=absolute --git-dir --git-common-dir
-   ```
-
-   If they are the same, you are in the main checkout: stop, and ask the user to
-   start you again in a worktree outside it, created with the worktree option of
-   JetBrains Air or by hand from the main checkout (see "Worktrees" in
-   https://github.com/the-backend-project/agents#worktrees):
-
-   ```sh
-   git fetch <base>
-   git worktree add --no-track -b release-V <worktree-dir>/<repository>-release-V <base>/main
-   ```
-
-   With V in the names if the user gave it, or `release` in place of `release-V`
-   if not.
-
-   If `git status` shows changes, they may be the user's: stop, and ask the user to
-   commit or move them, or to start you in a fresh worktree. Commits on the
-   worktree's branch stay where they are: step 6 starts a branch of its own from
-   `main`, so they don't go into its pull request.
-
-2. **Check what is to be released.** Fetch the branches and tags:
+1. **Check what is to be released.** Fetch the branches and tags:
 
    ```sh
    git fetch <base> --tags
@@ -87,9 +66,9 @@ the commit whose build was checked and starts the notes at the last release.
    publishes it another way: stop, and tell the user what is missing. Don't create a
    release there, since a release and its tag are public as soon as they exist.
 
-   Step 6 runs Maven after the release, when it can't be taken back, so check now
-   that Maven can read every pom of `<sha>`, in a worktree of its own, which the
-   worktree you are in may not match, and remove it again:
+   The release's workflow runs Maven on `<sha>` after the release, when it can't be
+   taken back, so check now that Maven can read every pom of `<sha>`, in a worktree
+   of its own, which the checkout you are in may not match, and remove it again:
 
    ```sh
    git worktree add --detach <scratch-dir>/<repository>-<sha> <sha>
@@ -166,12 +145,10 @@ the commit whose build was checked and starts the notes at the last release.
    a commit whose build passed. Don't release from another commit than `<sha>`
    without asking.
 
-3. **Choose the version.** Find the last release, and the version on `main`, the
-   project's own `<version>` in the root `pom.xml` (not that of its `<parent>`):
+2. **Choose the version.** Find the last release:
 
    ```sh
    gh release list --repo <repo> --exclude-drafts --exclude-pre-releases --limit 1000 --json tagName,publishedAt
-   git show <sha>:pom.xml
    ```
 
    Pass `--limit`, since `gh release list` lists only the 30 newest otherwise. The
@@ -214,12 +191,12 @@ the commit whose build was checked and starts the notes at the last release.
      `0.5.1`) otherwise.
    - From 1.0.0: the next major version for a breaking change, the next minor
      version for new features, and the next patch version for fixes only.
-   - With no release yet: the version on `main` without `-SNAPSHOT`.
+   - With no release yet: `0.1.0`.
 
    If the user gave no version, ask them, with the agent's tool for asking the user
    questions if it has one, and propose that one. If they gave a version lower than
    that one, such as a patch version for a breaking change, warn them, and ask
-   whether to go on with it or take the other, before step 4: a published version
+   whether to go on with it or take the other, before step 3: a published version
    can't be replaced. Either way, name the breaking changes you found, or say that
    there are none, so the user can judge.
 
@@ -233,8 +210,8 @@ the commit whose build was checked and starts the notes at the last release.
 
    The first should print nothing, and the second fail with "release not found".
 
-4. **Confirm, then create the release.** Preview the notes GitHub generates from
-   the pull requests since the last release of step 3, written `<last-tag>`. This
+3. **Confirm, then create the release.** Preview the notes GitHub generates from
+   the pull requests since the last release of step 2, written `<last-tag>`. This
    creates nothing:
 
    ```sh
@@ -242,14 +219,14 @@ the commit whose build was checked and starts the notes at the last release.
    ```
 
    Name `<last-tag>` here and below, so that the notes cover the changes of
-   the pull requests of step 3: on its own, GitHub may start them from
+   the pull requests of step 2: on its own, GitHub may start them from
    another release, such as a patch of an older line made later. With no release
    yet, leave out `previous_tag_name` here and `--notes-start-tag` below.
 
    Show the user the tag V, the commit `<sha>` with its title, the notes, and that
    creating the release publishes V, which can't be replaced. Then stop and ask
    the user to confirm, and don't go on until they do. If they want another
-   version or commit, go back to step 2 or 3.
+   version or commit, go back to step 1 or 2.
 
    Once confirmed, create the release on that commit, not on `main`, which may
    have moved:
@@ -261,7 +238,7 @@ the commit whose build was checked and starts the notes at the last release.
    Where the repository has a `.github/release.yml`, GitHub groups the notes by the
    labels it names.
 
-5. **Check that the package was published.** Find the run of `maven-deploy.yml`
+4. **Check that the package was published.** Find the run of `maven-deploy.yml`
    that the release started, whose branch is the tag. It may take a few seconds to
    appear:
 
@@ -270,7 +247,7 @@ the commit whose build was checked and starts the notes at the last release.
    gh run watch <id> --repo <repo> --exit-status
    ```
 
-   Wait for it as in step 2: a deploy of many modules can take longer than the
+   Wait for it as in step 1: a deploy of many modules can take longer than the
    agent lets a command run.
 
    If it failed, read why with `gh run view <id> --repo <repo> --log-failed` and
@@ -285,83 +262,9 @@ the commit whose build was checked and starts the notes at the last release.
    is, and a fix goes on `main` for a release of the next version. Don't delete the
    release or its tag without asking.
 
-6. **Raise the version on `main` to the next snapshot.** After a release V =
-   `X.Y.Z`, the next snapshot S is `X.(Y+1).0-SNAPSHOT`, such as `0.7.0-SNAPSHOT`
-   after `0.6.0`. Below, `<s>` is S in lower case, as in a branch name.
-
-   First look for a raise to S that exists already, such as from an earlier run of
-   the skill that stopped, or from someone else:
-
-   ```sh
-   git branch --list raise-version-to-<s>
-   git ls-remote --heads <base> raise-version-to-<s>
-   gh pr list --repo <repo> --state open --search "Raise the version to S in:title"
-   ```
-
-   If an open pull request raises the version to S, skip the rest of this step and
-   name it. If only the branch exists, here or on `<base>`, ask the user whether to
-   continue it (`git switch raise-version-to-<s>`, after `git switch --track
-   <base>/raise-version-to-<s>` if it is only on `<base>`) or to remove it.
-
-   Note the name of the branch the worktree is on (`git branch --show-current`).
-   If it prints nothing, the worktree is on a detached HEAD: note the commit
-   instead (`git rev-parse HEAD`). Then start a new branch from `main`, named after
-   the change, such as `raise-version-to-0.7.0-snapshot`, so that nothing else on
-   the worktree's branch goes into the pull request. `--no-track` keeps it from
-   tracking `main` until it is pushed:
-
-   ```sh
-   git fetch <base>
-   git switch --no-track -c raise-version-to-<s> <base>/main
-   ```
-
-   `main` may have moved since step 3, for example when someone raised the version
-   already, so read the project's own `<version>` in the root `pom.xml` again. If
-   it is already higher than V, as after a patch release, or already S, go back to
-   the earlier branch with `git switch <previous-branch>`, or to the commit with
-   `git switch --detach <commit>` from a detached HEAD, delete the new one with
-   `git branch -D raise-version-to-<s>`, skip the rest of this step and say so.
-
-   Delete the branch the worktree was on only if it was made for this session: the
-   branch `release-V` or `release` of step 1, or one an editor such as Air made
-   when it created the worktree, and only if it has no commits of its own
-   (`git log <base>/main..<previous-branch>` prints nothing). Never delete `main`,
-   or any other branch, which may be the user's. From a detached HEAD there is no
-   branch to delete:
-
-   ```sh
-   git branch -D <previous-branch>
-   ```
-
-   Set the version of every pom, which also changes the versions of the modules in
-   their dependencies on each other:
-
-   ```sh
-   mvn -B versions:set -DnewVersion=S -DgenerateBackupPoms=false
-   ```
-
-   Don't record the checksums of the versions plugin, if Maven resolves it: the
-   build doesn't use it. `git status` should show only `pom.xml` files changed. Look for
-   the version that `main` had, as the pom named it, such as `0.6.0-SNAPSHOT`,
-   anywhere else, such as in the documentation, with `git grep -n -F
-   0.6.0-SNAPSHOT`, and change it where it should follow.
-
-   Commit as "Raise the version to S", sync with `main` (`git fetch <base>`,
-   `git rebase <base>/main`), push and open a pull request, with the description in
-   a quoted heredoc, never with `--body`:
-
-   ```sh
-   git push -u <base> raise-version-to-<s>
-   gh pr create --repo <repo> --title "Raise the version to S" --body-file - <<'EOF'
-   V is released (<release URL>), so `main` moves on to the next snapshot. ...
-   EOF
-   ```
-
-   Say in the description which documentation changed, or that none needed to.
-
-7. **Open issues in the repositories that have to adapt.** This step needs
+5. **Open issues in the repositories that have to adapt.** This step needs
    judgement about what changed for whom, so read the pull requests of the release
-   again (step 3) with each repository that uses the library in mind.
+   again (step 2) with each repository that uses the library in mind.
 
    Find the repositories of the organization that depend on the library, among
    those that aren't archived, with a `--limit` above their number, since only 30
@@ -415,9 +318,6 @@ the commit whose build was checked and starts the notes at the last release.
      --single-select-option-id f75ad846
    ```
 
-8. **Report.** Tell the user the URL of the release, whether the package was
-   published, the URL of the pull request of the next snapshot, and the issues
-   opened or commented on, each with its repository and URL. Name the repositories
-   you looked at that needed no issue, and why. Give the absolute path of the
-   worktree too: the pull request's review changes are made there, and the user
-   removes it once the pull request is merged.
+6. **Report.** Tell the user the URL of the release, whether the package was
+   published, and the issues opened or commented on, each with its repository and
+   URL. Name the repositories you looked at that needed no issue, and why.
