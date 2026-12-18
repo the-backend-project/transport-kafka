@@ -55,9 +55,12 @@ is missing.
 
 - `/fix N` takes issue N from the board to a pull request, following the conventions above. See
   [The `/fix` skill](https://github.com/the-backend-project/agents#the-fix-skill).
-- `/release [V]` releases the repository's library to GitHub Packages, as version V or one it proposes from the changes,
-  and opens issues in the repositories that have to adapt. The poms on `main` keep the version `0-SNAPSHOT`, which a
-  release doesn't change. See
+- `/fix` labels a pull request `breaking`, with a section `## How to adapt`, when a repository that uses the library
+  has to change to take it, since the release chooses its version by the label.
+- `/release [V]` starts the repository's workflow Release, which releases the library to GitHub Packages, as version V
+  or the one the labels of the pull requests call for, and opens issues in the repositories that use it. The workflow
+  also runs on a schedule. The poms on `main` keep the version `0-SNAPSHOT`, which a release doesn't change. See
+  [Releasing](https://github.com/the-backend-project/agents#releasing) and
   [The `/release` skill](https://github.com/the-backend-project/agents#the-release-skill).
 - `/fix`, `/release` and this part of `AGENTS.md` are copied from
   [the-backend-project/agents](https://github.com/the-backend-project/agents), and a check fails when a copy differs.
