@@ -14,7 +14,7 @@
   </parent>
 
   <artifactId>transport-kafka-parent</artifactId>
-  <version>main-SNAPSHOT</version>
+  <version>0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <!-- The modules are under modules/, as the backend's are: the libraries in libs, the native image test in tests and
