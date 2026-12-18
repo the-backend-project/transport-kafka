@@ -414,10 +414,40 @@ repository has what they name, and skip them where it doesn't. The repository's
 
     Include `Closes #N` in the body so that merging closes the issue.
 
+    **Label a breaking change.** In a repository that publishes a library, one
+    with `.github/workflows/maven-deploy.yml`, decide before opening the pull
+    request whether the change is breaking: whether a repository that uses the
+    library has to change to take the release that brings it. It is if a public
+    type, method, module or artifact is renamed, changed or removed, a default or
+    a behaviour that callers rely on changed, or a convention that another
+    repository relies on changed, where the repository documents such
+    conventions, as `backend`'s `docs/deployment.md` does. The workflow that
+    releases the library chooses the version by the label `breaking`, and
+    copies the section below into the issues it opens in the repositories that
+    use the library, since it can't judge the change itself. If it is breaking:
+
+    - Add `--label breaking` to `gh pr create`.
+    - Add a section `## How to adapt` to the description, saying concretely what
+      a repository that uses the library has to change: the code, configuration
+      or documentation, with the old and the new names.
+
+    Say in the description why the change isn't breaking, if that isn't obvious.
+    If `gh pr create` fails because the repository has no label `breaking`, it
+    hasn't been set up with `bin/set-up-repository.sh` of `agents`: open the pull
+    request without the label, and tell the user, who asks an owner of the
+    organization to set the repository up and then adds the label. Working
+    from a fork, the user can't label the pull request: leave out `--label`,
+    and start the description with "Breaking:" for a reviewer to label it. Skip all
+    this in a repository that publishes nothing. A reviewer can still add or
+    remove the label before merging: the label at merge time is what counts.
+
     When continuing earlier work that already has an open pull request, pushing
     the branch updates it: don't open another one, but update its title and
     description, with `gh pr edit <number> --repo <repo>
-    --body-file -`, if the change has grown. If it was a draft and the fix is
+    --body-file -`, if the change has grown. Decide again whether it is
+    breaking, and make the label and the section `## How to adapt` match, with
+    `gh pr edit <number> --repo <repo> --add-label breaking` or
+    `--remove-label breaking`. If it was a draft and the fix is
     now complete, mark it ready with `gh pr ready <number> --repo
     <repo>`. When the user chose to start over, close the
     earlier pull request, if it is still open, once the new one is open:
