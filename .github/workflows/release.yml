@@ -1,7 +1,8 @@
 # Releases the library with the reusable workflow release.yml of the-backend-project/agents, every Monday if a pull
 # request was merged since the last release, or by hand from the Actions tab or with /release (see "Releasing" in the
 # README of the-backend-project/agents). It chooses the version by the label breaking of the pull requests, creates the
-# release, which starts maven-deploy.yml, and opens issues in the repositories that use the library.
+# release, which starts maven-deploy.yml, and opens pull requests in the repositories that use the library, which raise
+# the version and record the checksums with Maven. Maven reads the packages in GitHub Packages with the job's token.
 name: Release
 
 on:
@@ -22,6 +23,7 @@ jobs:
     uses: the-backend-project/agents/.github/workflows/release.yml@main
     permissions:
       contents: read
+      packages: read
       pull-requests: read
       checks: read
       statuses: read
@@ -29,5 +31,5 @@ jobs:
     with:
       version: ${{ inputs.version }}
       dry-run: ${{ inputs.dry-run || false }}
-    # The client id and private key of the organization's GitHub App, which creates the release and the issues
+    # The client id and private key of the organization's GitHub App, which creates the release and the pull requests
     secrets: inherit
