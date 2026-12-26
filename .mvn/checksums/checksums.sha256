@@ -22,14 +22,13 @@
 09b999a969e73525a6cc3ad2868ea744766e1d93b25c6c656d61a5ff9c881da9  org/codehaus/plexus/plexus/1.0.10/plexus-1.0.10.pom
 0a364a5b219ebc20220ddfbcc883374c915728da9a0894173193ce471d309640  org/codehaus/plexus/plexus-archiver/4.16.1/plexus-archiver-4.16.1.jar
 0a4077f6aeae2865532a564807af8d30c26acc6f63b7928d93bd7ab1f2190449  org/tukaani/xz/1.11/xz-1.11.jar
-0a6e5ba790834575112972c41db6a9972b50c5a1b40b60a116c8042f37a0e616  com/github/thxmasj/backend/backend-libs/0.7.3/backend-libs-0.7.3.pom
 0bcc42a6b4bf8615fcefacc99ceed15a2b46aeb43cb53e2a828465cd6ab33921  org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.jar
+0c51aaf82abc43384a85587e4cea715d3ca2d42c7638120b49b942289dd53efb  com/github/thxmasj/backend/http-inbox/0.7.4/http-inbox-0.7.4.jar
 0c829c9641ccac870d7d7ff012cbbad8447e912eb9a26d0d7283f09cba44c0d9  org/eclipse/sisu/sisu-inject/0.9.0.M4/sisu-inject-0.9.0.M4.pom
 0ce7e5f325bb2153febdc5e599e5aabda28bbfb902245ac87951a13b44fce8ac  org/codehaus/plexus/plexus-archiver/4.10.2/plexus-archiver-4.10.2.pom
 0d48391f5840d3c2dcf1b939b08b6ee87bedad4bb61b318ca3acd3a5a06edb5f  io/netty/netty-transport-classes-epoll/4.2.22.Final/netty-transport-classes-epoll-4.2.22.Final.pom
 0e2ebfcd8fe5b9732bb76e9a19a5178ecd7057f48b1c49a390aee1ac88702436  tools/jackson/core/jackson-core/3.3.1/jackson-core-3.3.1.pom
 0ecd48417536fb432c54b48f037b0c94b7ef168540feb6b55ff50861e0a7aa20  org/apache/maven/maven-archiver/3.7.0/maven-archiver-3.7.0.pom
-0eed14c6c4b1a4216f017195407086533c1fdb51f4740bdf531f0db2f5fd7a9b  com/github/thxmasj/backend/database-mssql/0.7.3/database-mssql-0.7.3.jar
 0f18f85a552c6d3f702867938985d75ec32632209384fe8d76edf8014cedf2c2  org/codehaus/plexus/plexus-compiler-manager/2.17.0/plexus-compiler-manager-2.17.0.jar
 0f4665c943df2692d75e28b6b24923ab18ff00369b8c7f5eba4bedef07e4ecd4  org/codehaus/plexus/plexus-interpolation/1.28/plexus-interpolation-1.28.pom
 10937d44c425984cb8739225d34712e1a3145641ca93ac3f7ef186fa25f6babc  org/junit/junit-bom/5.10.3/junit-bom-5.10.3.pom
@@ -45,7 +44,6 @@
 13d15ddfe9946b8427bb7b4b081ab63962285eed0bf6fa5142aea25a46e15814  org/sonatype/spice/spice-parent/15/spice-parent-15.pom
 1496eda4c353276416bd4f672fb3f98be95fb4c86707e8ffcebe04425d63aa63  tools/jackson/core/jackson-core/3.3.0/jackson-core-3.3.0.jar
 15d5d2bcd6fe003c4d181f1b9e88b3e09611e85385246105fc5977301f2c7e96  org/apache/maven/doxia/doxia-module-apt/2.0.0/doxia-module-apt-2.0.0.pom
-1614eba6476a1041f00a30f173dc22848034b1e9ab18081103a084141097f3d2  com/github/thxmasj/backend/transport-inbox/0.7.3/transport-inbox-0.7.3.pom
 163d6eef3be1f1b7723a04272d260909a05cc8d86cfb2e824c106438a9c08945  io/netty/netty-handler-proxy/4.2.22.Final/netty-handler-proxy-4.2.22.Final.pom
 169dd904a4b0f6520cffe658cc62292bfe9f3c14a989fa92120724cde43a9968  org/junit/junit-bom/5.10.2/junit-bom-5.10.2.pom
 171a1af82b6759eb5740b3b8809aca80113deaf1153036f2f4445901dfd3f91d  commons-io/commons-io/2.15.1/commons-io-2.15.1.pom
@@ -65,6 +63,7 @@
 1c0a088d7352d52ea8f3581d05778c0c4a679613fff2c58737fba55f1007fe24  org/apache/maven/maven-parent/44/maven-parent-44.pom
 1c150e3d2df4b4237b47e28fea2079fb0da324578d5cca6a5fed2e37a62082ec  org/apache/commons/commons-digester3/3.2/commons-digester3-3.2.jar
 1c19157d1171d560088e485be97c93a7a2f7e9f56e517f0a30273c5c39df6231  org/apache/velocity/velocity-engine-core/2.4.1/velocity-engine-core-2.4.1.jar
+1cd76b13e2e65a1596df6fa17e69d56997b1950738b33c1f4cef258e055fa3b6  com/github/thxmasj/backend/core/0.7.4/core-0.7.4.pom
 1dec64b1fc0b7c47a11302aa5b4d37d8160c041b396e27067709ce775601a7b6  org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.jar
 1e3d4affc24eaacb643e1765243a9020f68a93fe29f934d50d8d253bdfffa417  com/nimbusds/nimbus-jose-jwt/10.11.1/nimbus-jose-jwt-10.11.1.pom
 1ec0c3370158fd631dc3dcfc8b8f24041e6081f34f329dab1b8fe75c1007ca33  org/apache/maven/resolver/maven-resolver-api/2.0.24/maven-resolver-api-2.0.24.jar
@@ -80,16 +79,13 @@
 2283fb0bb5cec9f7524cba93498c6e89739aac5edd25d3a418f0fc4f6ce30007  org/apache/maven/resolver/maven-resolver-util/1.9.25/maven-resolver-util-1.9.25.pom
 22940ad79639d7272381fa390937a59ca4eaacbde8ac3bce8068e39e20e9a59c  com/microsoft/sqlserver/mssql-jdbc/13.6.3.jre11/mssql-jdbc-13.6.3.jre11.pom
 22a5a7c25e445560604cb0e1e5cc3d3af2669a0549c3d7db8265dcf8d8ebb4e3  org/codehaus/plexus/plexus-archiver/4.11.0/plexus-archiver-4.11.0.pom
-240a3794ca2ae936b9413980215cfc1550d7b0a730babf8185a6a616257fd816  com/github/thxmasj/backend/http-inbox/0.7.3/http-inbox-0.7.3.jar
 24470782932c3fefa68f4e1b2eb257d05f8a4e3bf3cf2609868285e1f45d3ae7  io/projectreactor/netty/reactor-netty/1.4.0/reactor-netty-1.4.0.pom
-247dad9045e0c03e5afe59299473e1388939561278f428d6d86015975a726c43  com/github/thxmasj/backend/database-mssql/0.7.3/database-mssql-0.7.3.pom
 24f2e52bde65e2dc9cfcebb2fc22d8de0edb3726925ccf80b13db4eeb515a302  org/apache/commons/commons-parent/14/commons-parent-14.pom
 25a17abcbd162cf65dfae5bd7400611d19e424d679e132e9a9228346c6d78d42  org/apache/maven/doxia/doxia-site-model/2.0.0/doxia-site-model-2.0.0.pom
 27ef130e32c236090e408fb5498d94cb9ea26d14070fb1c8985d607b62d098d1  org/codehaus/plexus/plexus-utils/3.6.0/plexus-utils-3.6.0.jar
 28ebb2998bc7d7acb25078526971640892000f3413586ff42d611f1043bfec30  commons-io/commons-io/2.5/commons-io-2.5.pom
 28fc63720c4a5ff92bf0e358ed55a6f24626f35bccc13cc3e194231e158848f6  org/apache/maven/maven/3.0/maven-3.0.pom
 29942dcdf5f37b39a136c28c33d3f9848532ca1f042b4e335a894fbd4cb097bb  io/netty/netty-codec-http2/4.2.22.Final/netty-codec-http2-4.2.22.Final.pom
-2a2879671080679543b8ad7fe8762555e2d80e9a51ba2eddd379f5476af7f3f3  com/github/thxmasj/backend/transport-outbox/0.7.3/transport-outbox-0.7.3.pom
 2b1a1c0b60f840ab6488def04cb7769c6f7da32f64c476b38b06b9951890231f  org/apache/maven/surefire/surefire-booter/3.7.0/surefire-booter-3.7.0.pom
 2b3f02f2d0ec3e95884f9ab415596ce627492469c2d8fd75e3fb00fb69532c44  org/sonatype/sisu/sisu-guice/2.1.7/sisu-guice-2.1.7.pom
 2b73ff73bcafdaab15b71b8bec4bc31096dee30fdce5c0d444684813283fee3d  io/projectreactor/netty/reactor-netty-core/1.4.0/reactor-netty-core-1.4.0.jar
@@ -100,12 +96,13 @@
 2c923c63a197565a3e78f2b16d762d0f49bb83250dd2b1e6286704ea0f447060  org/apache/maven/plugins/maven-resources-plugin/3.5.0/maven-resources-plugin-3.5.0.jar
 2cad9f35bfeecde81ba89a2db6177c1393017d6750bcfc66ca871704eb4d3456  org/apache/maven/maven-archiver/3.7.0/maven-archiver-3.7.0.jar
 2daf3b4360ba9e07344210ccf29b6be9703d0abc66de4121f65d90119fe996ca  org/junit/platform/junit-platform-launcher/6.1.3/junit-platform-launcher-6.1.3.pom
+2dd13b8f67578b5c25cc25365e666f7b9e7033ec2f394628c19a7c8e9a43b3ff  com/github/thxmasj/backend/diagram/0.7.4/diagram-0.7.4.jar
 2e016fd7e3244b5f2c20acad834d93aa4790486ee1e4564641361a3e831eef59  commons-io/commons-io/2.11.0/commons-io-2.11.0.pom
 2e625c3f553cddd49f8554cea9926cbf70673b3d6833464f0c5a02f4d9130594  org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.pom
-2ea81f0ae237abc17c25fba428762adf29f4f9c33f9949d1bb03e4603c24ddcc  com/github/thxmasj/backend/transport-outbox/0.7.3/transport-outbox-0.7.3.jar
 2eae20215d286bc263e13583c4235544ce306a501c93f2001e6fc6e33d8f78e9  org/codehaus/plexus/plexus-interpolation/1.30.1/plexus-interpolation-1.30.1.jar
 2f535f3f583926505b8e47c8e1548f91ebabb4c5ff33ffb64c681fcf5a94e460  io/netty/netty-bom/4.2.22.Final/netty-bom-4.2.22.Final.pom
 2fff0fa8554f2b1203fe33b0f90968cfe77d33c17173bf2907e56a815d3cf97e  org/apache/maven/surefire/surefire-extensions-spi/3.7.0/surefire-extensions-spi-3.7.0.jar
+305a4b26a4a0dc89923b404bfc3f743192b6d2f2b825a94f0d3b2b38608f0a16  com/github/thxmasj/backend/transport-outbox/0.7.4/transport-outbox-0.7.4.pom
 30944be7344eb5637789afa7d6a8f19c657c67ce49c305b64d89fb0d4026a274  org/junit/platform/junit-platform-commons/1.14.5/junit-platform-commons-1.14.5.jar
 31a68daabb4b361453788b9045ac87a6ae87c705e578facd99e4d9ddb6a481e9  org/apache/commons/commons-parent/105/commons-parent-105.pom
 321ddbb7ee6fe4f53dea6b4cd6db74154d6bfa42391c1f763b361b9f485acf05  org/ow2/ow2/1.5.1/ow2-1.5.1.pom
@@ -180,7 +177,6 @@
 4d6c4c0da7ce65b1af92964a111502e46d211df15026fb4f3c86dcc3bff62b5b  org/apache/maven/plugins/maven-source-plugin/3.4.0/maven-source-plugin-3.4.0.pom
 4ed44560b07f8448479dfd1e83a422ba4e83e60b36e51b2871ac502a6d5c1bea  org/apache/commons/commons-parent/73/commons-parent-73.pom
 4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720  org/apache/commons/commons-lang3/3.18.0/commons-lang3-3.18.0.jar
-4f13b7c587c6633dfc2ccc5e894b2de3119a7a52a4dc977904d05544a69aa8ce  com/github/thxmasj/backend/http-inbox/0.7.3/http-inbox-0.7.3.pom
 509da127808a02ed64238fa97a0ac5beb187c3d7a6c1bf910595cb51923f9cf4  org/xerial/snappy/snappy-java/1.1.10.7/snappy-java-1.1.10.7.pom
 5151c13bdd7cc3a5569583a7f4267392f013ffd3115eab8db5f86de420a366af  org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.pom
 5194dad25d878985646a49df71bd985e8d2dd4c6b6765717093ac8a31bdb32e4  org/junit/platform/junit-platform-engine/6.1.3/junit-platform-engine-6.1.3.pom
@@ -191,7 +187,6 @@
 542b7a502ed61950d1b83112b51b1617d3407e3a4df5ab56a98d760e0f8c5950  commons-io/commons-io/2.19.0/commons-io-2.19.0.pom
 545d1f6da7e326568bbf71b56954785c4a88c4256206bb6f3294b79a7577c792  io/projectreactor/reactor-core/3.9.0/reactor-core-3.9.0.jar
 546f56a5be8a41c292d61d34eb1cfe4c5ebdbb4dd2eb11bdac90422a3064b5ac  org/apache/maven/plugins/maven-surefire-plugin/3.7.0/maven-surefire-plugin-3.7.0.pom
-549470d4009568db41d9f618d86deee9500d9ff086a936238af68475d67073d4  com/github/thxmasj/backend/http/0.7.3/http-0.7.3.jar
 54ba23d87a2d438540c99ef8794a0856fc573a256b498678283c3c67ef18ada8  org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.pom
 552ad56800bc6010f1e6ea8c7638f24c74230e9991a52568df20d5b5aa5c4b20  commons-beanutils/commons-beanutils/1.8.3/commons-beanutils-1.8.3.pom
 555d0c9eaa69c042aff924927b9381e8f8174136d355eead445224452e6291cc  org/apache/apache/31/apache-31.pom
@@ -216,7 +211,7 @@
 5b1570b4175a4473350d5fc70d9e3d37bea5dbb521fb76ba631314d97cc02831  io/netty/netty-resolver-dns-classes-macos/4.2.22.Final/netty-resolver-dns-classes-macos-4.2.22.Final.jar
 5b8df2699933ea898aa50d4def4fc2226b15e6f4d993e373a16070f7ed480216  com/zaxxer/HikariCP/7.1.0/HikariCP-7.1.0.pom
 5bb8a198adb597c30204b4f1c336fdb3d2816536403e9ad3349ab200032e5445  org/apache/commons/commons-digester3/3.2/commons-digester3-3.2.pom
-5c1bf7f8bb4ea85f0956aede625869867ad13136cf6bf8a1c4e0a90631b34dc9  com/github/thxmasj/backend/backend-http/0.7.3/backend-http-0.7.3.pom
+5bcf13306d8e31c13eb64d8088d745d0751d262d68ede5988bfc4b9da3e5beab  com/github/thxmasj/backend/backend-libs/0.7.4/backend-libs-0.7.4.pom
 5c3881e4f556855e9c532927ee0c9dfde94cc66760d5805c031a59887070af5f  commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.jar
 5f448a021d88c96f3840dfe619128d62e5cfb62712cd6e66dca8a7704945b06e  org/apache/commons/commons-compress/1.26.1/commons-compress-1.26.1.pom
 6072dd103bdba3199584c5b73ed45b00567cd3ea918e2160b10bc7437c9e8181  org/apache/maven/shared/maven-shared-components/43/maven-shared-components-43.pom
@@ -227,6 +222,7 @@
 61988e54486a5dc38f06c70fdae5b108556c63bd433697b9f4305fcdb30fa40e  org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.jar
 619e0a465e7506c019c5d1627d4629b495c7a171004a778fd9baf3297e8df11e  org/apache/maven/surefire/surefire-extensions-api/3.6.1/surefire-extensions-api-3.6.1.jar
 62dd21657dae979a3f21eaecb1aba7b5cb02ba5e7b8a6054dddef1179c19d411  org/apache/maven/surefire/surefire-extensions-api/3.7.0/surefire-extensions-api-3.7.0.pom
+62e10a9c9a763e98d35f1a82525661fbcb9ec53247cf0cff6930b49544e7072c  com/github/thxmasj/backend/http/0.7.4/http-0.7.4.jar
 62eae3b1bb053060b4375c393664a9559afdfafd6de133924f81794aa20caf68  org/codehaus/plexus/plexus-compiler/2.17.0/plexus-compiler-2.17.0.pom
 6396db113d2424b3dcd24cfc2f15f4a13015d1c53e283c6bebe974d5763a850b  org/codehaus/plexus/plexus-java/1.7.0/plexus-java-1.7.0.pom
 63dd4a393a9c0dfcb314efe83871a41d243bc8d200cbc7f2d197f30da78239d8  org/apache/apache/30/apache-30.pom
@@ -237,7 +233,6 @@
 669ac9e6f4ffbad845f43fdf91a9a0bfde7ae25b38c937de689d6f15b0f089c6  io/netty/netty-resolver/4.2.22.Final/netty-resolver-4.2.22.Final.jar
 679be8f12aa2864f7c286f7f5bcbac8365851c01821de5b99a12d6f772f521e6  org/apache-extras/beanshell/bsh/2.0b6/bsh-2.0b6.pom
 68554f9d002ea75107af687a19449002783d615f78a3ee96815bf831bbc4c77c  io/netty/netty-resolver-dns/4.2.22.Final/netty-resolver-dns-4.2.22.Final.pom
-68a793e88c0cfa869b020e9b8c889acf6a4b5e33f08dd5a56067a654c68e555b  com/github/thxmasj/backend/backend-parent/0.7.3/backend-parent-0.7.3.pom
 68d4eed65a3dbbc342ed80dd138fbe9c67cb7fb4c2abc4f5201cdb5b9f645868  org/codehaus/plexus/plexus/16/plexus-16.pom
 68d62bf746aebd53379d85d98dcf52f71c1ea959341f3e649bd15eedd43964a6  com/microsoft/sqlserver/mssql-jdbc/13.6.3.jre11/mssql-jdbc-13.6.3.jre11.jar
 68df7fd95984d04e9325d9d1d5e129579ff05599e04d9de14baf20c7da2a8f2a  io/netty/netty-resolver-dns-classes-macos/4.2.22.Final/netty-resolver-dns-classes-macos-4.2.22.Final.pom
@@ -275,6 +270,7 @@
 794d9b995ed59165c54243dcc73fe9483d7fe1af7fb80fcd89a5ae5b693f3eb7  com/github/luben/zstd-jni/1.5.7-6/zstd-jni-1.5.7-6.pom
 7956aca14f8adbc48bac86b218701dd44cc990063a69edbfca363b105994a474  org/apache/maven/doxia/doxia-module-xdoc/2.0.0/doxia-module-xdoc-2.0.0.jar
 7a2ac73c90dd104b5a07e6e2cd03e95ec28d29f3b8304f3dd7fffcecb049712e  org/apache/velocity/velocity-master/4/velocity-master-4.pom
+7a7e86935feea04ef5e978dd1c1881649db92f78e21b50e7243646d3fe884e3a  com/github/thxmasj/backend/transport-inbox/0.7.4/transport-inbox-0.7.4.pom
 7acdda087826580c5a5cb0fcbdbd3e6163298feb3235acc553119c0f11623b47  org/apache/maven/surefire/surefire-booter/3.6.1/surefire-booter-3.6.1.jar
 7ace21d11ae572bf8053ba5b200c6b19d0db661db304cb006510f078e4102658  org/eclipse/jetty/jetty-bom/12.1.13/jetty-bom-12.1.13.pom
 7adb0e46b5fff4fc03aab4baafbdee0b29e444cffe4478858c63082d497220bf  org/apache/maven/shared/maven-filtering/3.5.0/maven-filtering-3.5.0.jar
@@ -287,6 +283,7 @@
 7d643a2afea8b058b762aa6fb90e5b256f6c729739f8b3784c3370ddc609e88d  commons-io/commons-io/2.21.0/commons-io-2.21.0.jar
 7d8ecbd2a7b860ef85b359134b5371c6ed23124cef2a45954a9773bf50c7ac3b  eu/maveniverse/maven/domtrip/domtrip-core/1.5.1/domtrip-core-1.5.1.pom
 7d938c81789028045c08c065e94be75fc280527620d5bd62b519d5838532368a  commons-beanutils/commons-beanutils/1.9.4/commons-beanutils-1.9.4.jar
+7dadf01ae687c8b4b63753c94dcc1c0c4a600e03f7f33e9e1225699b3e20764d  com/github/thxmasj/backend/transport-outbox/0.7.4/transport-outbox-0.7.4.jar
 7e0747751e9b67e19dcb5206f04ea22cc03d250c422426402eadd03513f2c314  org/slf4j/slf4j-api/1.7.30/slf4j-api-1.7.30.pom
 7e1446499b359675d8aabe6af2de86b85e72ae8a2a932c0b40d0e5ba57097439  org/slf4j/slf4j-api/2.0.20/slf4j-api-2.0.20.jar
 7e167aada5ae0d909911b42eb75abe592ce17eeb079eaaf19a46e6735422aa35  com/github/luben/zstd-jni/1.5.7-16/zstd-jni-1.5.7-16.pom
@@ -305,7 +302,6 @@
 83caadbb007daee4653825100ab85a7a3deb5f32aae61cdd3507bddf968a062e  org/apache/maven/surefire/surefire/3.6.1/surefire-3.6.1.pom
 84e91db544a36e0a9671626c4c89870f52ad54592e449def1b2b64c97696444b  org/apache/maven/resolver/maven-resolver/2.0.24/maven-resolver-2.0.24.pom
 8516fa7406cae7d685c8600cfe42f0d23fe6e39cf98e2159844d497621128790  io/netty/netty-handler-proxy/4.2.22.Final/netty-handler-proxy-4.2.22.Final.jar
-852d3a4931225d37807eaee9f09965ce6be9f1f49029243ffaa1664145c9ad5d  com/github/thxmasj/backend/diagram/0.7.3/diagram-0.7.3.pom
 856b7348bd08efe5791cf617cc3bed21f5f4a02569507c61e946666d13c33ba4  tools/jackson/core/jackson-databind/3.3.0/jackson-databind-3.3.0.jar
 865b5300034fc08c790215d7d97f141914c932191bef9338a7dcef589f7536e9  org/eclipse/sisu/org.eclipse.sisu.plexus/1.0.0/org.eclipse.sisu.plexus-1.0.0.jar
 878bf1c9f9e9f864ef01bcd1dbae24a6342ffe9aa2ac6f9290afd92b8b692f8d  io/netty/netty-resolver-dns-native-macos/4.2.22.Final/netty-resolver-dns-native-macos-4.2.22.Final-osx-x86_64.jar
@@ -317,6 +313,7 @@
 8957274e75fe2c278b1428dd16a0daeee1dd38152cb6eff816177ac28fccb697  org/codehaus/plexus/plexus-utils/4.0.2/plexus-utils-4.0.2.jar
 89899df1c280adbc22199d1c3434275a76de449ca168dd4bb6c7d4c81305bf93  io/netty/netty-common/4.2.22.Final/netty-common-4.2.22.Final.jar
 89a1bc79e46c35ab108b7e215bb2c5c215ff8f3af1ae3cfef82d9a2b33b06c51  org/codehaus/plexus/plexus/24/plexus-24.pom
+8a157fbcd088cb6454179969fa0a6b8dbe20abaf92657fda49df58e82202297e  com/github/thxmasj/backend/backend-http/0.7.4/backend-http-0.7.4.pom
 8a5fb3771f8ead7123bde52b5cf8d704e2e528547f0a67a1cf12b459971226eb  tools/jackson/core/jackson-core/3.3.1/jackson-core-3.3.1.jar
 8a722af2564205ae996f9035cc04670d3e9e4ae592f5a643c58fb7b0f43e1501  org/apache/maven/maven-plugin-api/3.0/maven-plugin-api-3.0.pom
 8a7458657938e9b692224db83aac458c13abd7a59ab75c3d3b08bd2233a646a2  at/yawk/lz4/lz4-java/1.11.2/lz4-java-1.11.2.jar
@@ -330,8 +327,8 @@
 8d187a04a861e6f08a9a8e0667febf6856e52178a4285df028afe4362484ff51  io/netty/netty-transport-native-unix-common/4.2.22.Final/netty-transport-native-unix-common-4.2.22.Final.pom
 8d3e51c3902fd7596e548eab121ebf6b0d4aa73857077f26a24fc86f9b8455b4  org/codehaus/plexus/plexus/19/plexus-19.pom
 8d6feb1da335f3ab13c584c613e23c7b3c61b392e37956872057baf8f0ca1d6f  com/github/luben/zstd-jni/1.5.7-6/zstd-jni-1.5.7-6.jar
+8ddd0dc8a42a3bc0c9da04c73bf34f0a2d35c4c2a1d37bfdbe4657ee88308355  com/github/thxmasj/backend/http/0.7.4/http-0.7.4.pom
 8efb661b7e1b44b7a056f23650ab2b43b8fcdb09bbe2ec3d3d02185d5658fd4a  org/apache/velocity/velocity-engine-parent/2.4.1/velocity-engine-parent-2.4.1.pom
-8f46bc691d42599ff167f3d4ff7cd7f7e7039e44e387e082952d1cb93c6dd1d0  com/github/thxmasj/backend/backend-database/0.7.3/backend-database-0.7.3.pom
 9037dee318a68d7ee5dd2e20f2e657a39597ed2622b52e325ab9becddfbc4d38  org/apache/maven/maven-archiver/3.6.6/maven-archiver-3.6.6.jar
 90a40eea0fd441cd4f740637e0cd9287830dd01a6b9786663e9c9354d714dabb  org/apache/maven/surefire/maven-surefire-common/3.7.0/maven-surefire-common-3.7.0.pom
 90b4be7a71c979d0c4dea20c20a28eb9e76a29df68ab9018cf011019a3e4f562  org/eclipse/sisu/org.eclipse.sisu.plexus/0.9.0.M4/org.eclipse.sisu.plexus-0.9.0.M4.pom
@@ -353,6 +350,7 @@
 95a10dcfb3ba9aad4d0b5e9c523a8d583377bee5ecd4ba37e19e55a34667f079  org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.pom
 95c63c1a55b22dd6453890a419cc1a640f790bbf7d8ae82db1e30aefefb08888  org/tukaani/xz/1.10/xz-1.10.jar
 96fa09d8efb7a4ca623184b92b73dab7f94bbc80cd6a276c69590c6a69770754  tools/jackson/jackson-base/3.3.0/jackson-base-3.3.0.pom
+970904a6de1b32bb32725658b5c72c6f0b924a5540673182d9c8d68d4f5fa569  com/github/thxmasj/backend/database-mssql/0.7.4/database-mssql-0.7.4.jar
 980d665d83fed04665134f0578e507442a0e750691073784391b0a7988724a75  org/apache/commons/commons-lang3/3.11/commons-lang3-3.11.pom
 981d9587b308bbd02d183e82a8a3cfd5f4c17bc55fc5eeb37b347d69bf4d9793  org/apache/maven/surefire/surefire-junit-platform/3.6.1/surefire-junit-platform-3.6.1.pom
 984bbce43cc44c5af00d74b67352d8876900460d7b9c1dde3e95325d0e57af44  io/netty/netty-transport/4.2.22.Final/netty-transport-4.2.22.Final.jar
@@ -371,6 +369,7 @@
 9c79f575a59ab5b622f591169411a4fdcfab71f8dc0440beaed87ac6b9b941f7  org/apache/apache/40/apache-40.pom
 9d2c65943eead0e717c98479871fdbef6fda1587bd0f1129fba30b9c0cb03750  org/apache/maven/surefire/maven-surefire-common/3.6.1/maven-surefire-common-3.6.1.pom
 9e9323a26ba8eb2394efef0c96d31b70df570808630dc147cab1e73541cc5194  org/apache/apache/4/apache-4.pom
+9ecef69fb692e6af1492219a284b9b220184da183f58b4037ce9044ee1489b61  com/github/thxmasj/backend/http-inbox/0.7.4/http-inbox-0.7.4.pom
 9f2275ca2ba3a3ab38caf6c2bc21be787c7305ea5333d1c33f52a530afc0bc7f  org/apache/maven/plugins/maven-resources-plugin/3.5.0/maven-resources-plugin-3.5.0.pom
 9f85ff2fd7d6cb3097aa47fb419ee7f0ebe869109f98aba9f4eca3f49e74a40e  org/apache/apache/16/apache-16.pom
 9fc66a87375df8443aba6bdcc1d4ff07f126542583785a482a9262a19bfe8eae  jakarta/annotation/jakarta.annotation-api/3.0.0/jakarta.annotation-api-3.0.0.pom
@@ -391,6 +390,7 @@ a67d0fee7dd2db3cf5678a6fa8bdcd8faa4c4454c2ce4a69c327e92b5a653015  org/apache/mav
 a6c12347651a68928a9153cd328410c0efbd4b76ea6b1963cf8004716ee3fecc  org/apache/maven/surefire/surefire-shared-utils/3.6.1/surefire-shared-utils-3.6.1.jar
 a6f50cb3f413875c039652269d2a89f8878d0d9fc8cc662fc13591ca20d84758  org/apache/velocity/tools/velocity-tools-generic/3.1/velocity-tools-generic-3.1.pom
 a709ce17111e4149d9b79a5295644e0cd5a8355aec4b2ef4c0436aba7b25d08a  org/iq80/snappy/snappy/0.4/snappy-0.4.pom
+a790e1bedd1450be22f14256311c61c755a1883b8b2afcad656f0e3efa4bfe7d  com/github/thxmasj/backend/backend-transport/0.7.4/backend-transport-0.7.4.pom
 a7b594b002fc791733c8e94470d09045f4fd69a93ad5c375752f2057f84633b4  org/codehaus/plexus/plexus/20/plexus-20.pom
 a7bd62ce59cd3822b8202228471eb363af269128af71db9c3b24ec56c2b1a850  org/codehaus/plexus/plexus-compilers/2.17.0/plexus-compilers-2.17.0.pom
 a7e7359a3e78c5554b732a121b02ef510954de4902ac6dcac018c94af7acd122  com/fasterxml/oss-parent/80/oss-parent-80.pom
@@ -410,7 +410,6 @@ ad3dcd30a40d45148350f066f2312ed9f946b7fd94f9c197ede0f3b9558b80a3  org/apache/mav
 ad9df3b73df8bbc0309ad42818fa9779cd10528df0708788f4aceddc514bd031  org/apache/maven/shared/maven-shared-components/30/maven-shared-components-30.pom
 ae0e46cf9a1b9facd9ea8ff7a16628a012143480baf2389037e45e6d58ba0d22  io/netty/netty-buffer/4.2.22.Final/netty-buffer-4.2.22.Final.pom
 ae47795e721803ec8ff1deed74be28a811a02713bd5a3ab0ac67c2b58cb635ab  commons-io/commons-io/2.21.0/commons-io-2.21.0.pom
-aeb7c579fdf9bebd65224b4f5287f57b68771271597ca76c9b05eaaa6ecc3098  com/github/thxmasj/backend/core/0.7.3/core-0.7.3.pom
 aedc7b7ceaf2e1ba4a77e6941b05b1956a4ec81ad55911983786330fce0ac662  org/apache/maven/surefire/surefire-booter/3.6.1/surefire-booter-3.6.1.pom
 af10c108da014f17cafac7b52b2b4b5a3a1c18265fa2af97a325d9143537b380  org/apache/apache/21/apache-21.pom
 afaf8e74019b230d3f56fdd7c93fb1070c0dca34f3d2d5ab5dea9fc616bd5ca4  org/slf4j/slf4j-api/1.7.5/slf4j-api-1.7.5.pom
@@ -426,6 +425,7 @@ b3707bdb06778745b0304985c340a9847eeda20f4ca7f2902faf6c266cc29653  org/apache/mav
 b42c25773637b60b513f6357267fadc8ed830b950c026f3e47f708d43b05a701  tools/jackson/jackson-base/3.3.1/jackson-base-3.3.1.pom
 b43ee89c8890b9e5bc48d079fcb4c44f082b5139253356dc455806a33c3dd8fd  org/codehaus/plexus/plexus/18/plexus-18.pom
 b465db838dd482a994d32a088bea4bcbaa62cfb8b2853511a9f8c3e769402c74  org/apache/maven/doxia/doxia-sink-api/2.1.0/doxia-sink-api-2.1.0.jar
+b47a672d61960d4618a1bd2adf5b9c14d0ffb245a3561ac83a17bbd4a95b6bea  com/github/thxmasj/backend/database-mssql/0.7.4/database-mssql-0.7.4.pom
 b509448ac506d607319f182537f0b35d71007582ec741832a1f111e5b5b70b38  org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar
 b51f8867c92b6a722499557fc3a1fdea77bdf9ef574722fe90ce436a29559454  org/sonatype/oss/oss-parent/7/oss-parent-7.pom
 b5499a3b1c40b16c0671fabe478c9aafeab38160c6fde74a6c13f42d86716ecd  com/github/javaparser/javaparser-core/3.28.2/javaparser-core-3.28.2.jar
@@ -436,7 +436,6 @@ b87a94d774976f7e72bc4b4487343b5cdef992ff92364407e5559466414e2777  io/netty/netty
 b8831c21b03fe27c161d316ad5abe009c3c9ae31be1c4eace5d58d68bad07549  org/apache/maven/plugins/maven-surefire-plugin/3.7.0/maven-surefire-plugin-3.7.0.jar
 b9050df50b5dd747427d502c264121dfc1d3fe2b855ccbfe070b026ec7efc0e5  org/apache/maven/surefire/surefire-junit-platform/3.7.0/surefire-junit-platform-3.7.0.jar
 b90579bc652eac7331436e0a25533fce14130b9c6e015f2dd3a3d4bb07e942b7  org/eclipse/sisu/org.eclipse.sisu.plexus/0.9.0.M4/org.eclipse.sisu.plexus-0.9.0.M4.jar
-ba9f47acc47b4786fe5edd57d038b934099a00a45ed2fc25dc25e25ed2a7eb9b  com/github/thxmasj/backend/http/0.7.3/http-0.7.3.pom
 bab69875e874607b1fe70790f9860a1688e86d57cb642324452713cb10d40eb9  org/apache/maven/enforcer/enforcer-api/3.7.0/enforcer-api-3.7.0.pom
 bac2ec0e9dc83f177ec5c4e8d41780d2e1841601dca1fdd3e8164ce8fdcc3b53  org/apache/maven/resolver/maven-resolver-api/2.0.24/maven-resolver-api-2.0.24.pom
 bb388d37fbcdd3cde64c3cede21838693218dc451f04040c5df360a78ed7e812  org/slf4j/slf4j-parent/1.7.36/slf4j-parent-1.7.36.pom
@@ -485,6 +484,7 @@ cfd872c0ec27f53ae68f43dbc0fecded8add773079a53afbd390e407b42ce72f  org/apache/apa
 cfe4820aa1d96ae51d1dc5b0e2a9dc582c42478c24c95ca8238f547e60bef721  org/apache/maven/maven-parent/39/maven-parent-39.pom
 d0b2412f20f2eacfa514299e6a8e1410a8fca52e4171eb99779cca558be9343c  org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.pom
 d0f2e16d054e8bb97add9ca26525eb2346f692809fcd2a28787da8ceb3c35ee8  commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom
+d0f4f5758dbaecfe15401b7b4fd6759e05eed5b70c68059d7097ab956aa6e53a  com/github/thxmasj/backend/backend-database/0.7.4/backend-database-0.7.4.pom
 d189ff2c0027e96bb65d31e6f227ed2af966169b36af1e973dd5ba08926dc7b5  org/apache/commons/commons-parent/85/commons-parent-85.pom
 d24c3ca2185009d81b1ce3ee90cff1cfeab53b70fadbb3ae0c02a867d7c96034  org/codehaus/plexus/plexus-archiver/4.11.0/plexus-archiver-4.11.0.jar
 d2a68bc43e04adaf767970122de0c44430458fee25dd967d0039401dc260171a  org/apache/maven/resolver/maven-resolver-api/1.9.25/maven-resolver-api-1.9.25.pom
@@ -511,7 +511,6 @@ d84360d39f57a40dc1e26ea2d4bb66da0cb88057ba117edae67431a719057edc  com/github/lub
 d8531a746c988f7f68ed5f188cdea945006aea993ec5df9e524e0d27d61491da  org/mockito/mockito-bom/4.11.0/mockito-bom-4.11.0.pom
 d8ddc436506a6d2288bcb0cc12c0257793005af1ae67c53d7d7c6c1fd59d82af  eu/maveniverse/maven/domtrip/domtrip-maven/1.5.1/domtrip-maven-1.5.1.jar
 d931cf99cfd3554d322809df03c43ef897082cd480d6ff91b44d8f067ca324c8  org/slf4j/slf4j-parent/2.0.20/slf4j-parent-2.0.20.pom
-d999257b8b32ced63dec08be21574de4c933f16368176c55ed241ddc0fd993fe  com/github/thxmasj/backend/core/0.7.3/core-0.7.3.jar
 d9a3fe6374558b88948a96382b6b8a7ad75c23bed754994ea6f002586bb35f27  org/codehaus/plexus/plexus-classworlds/2.9.0/plexus-classworlds-2.9.0.pom
 da2c7a89502cec02cbfaa725a27ea7fe7b3668f01040f1fd8be0de739b7994a0  tools/jackson/core/jackson-databind/3.3.1/jackson-databind-3.3.1.jar
 da9bfd02374e041e06836dad5db475e9db486eedd84959dc126b2dcd23029ed2  org/apache/maven/surefire/surefire-extensions-api/3.6.1/surefire-extensions-api-3.6.1.pom
@@ -525,8 +524,10 @@ de023257ff166044a56bd1aa9124e843cd05dac5806cc705a9311f3556d5a15f  org/apache/com
 de49e603ac2151047bfce792d882320717d20ba4682bff120c657e7d6351fd72  io/netty/netty-codec-http2/4.2.22.Final/netty-codec-http2-4.2.22.Final.jar
 de84c80cedda049456cea40dd8bdc2027be13b51187c64a5718c741e7e7fb78c  org/apache/maven/surefire/surefire-api/3.6.1/surefire-api-3.6.1.jar
 dea2fd97dc959d7141a637eaf510575e9c0cea1b7fe42ff30709eb2b361bfdc7  io/netty/netty-resolver/4.2.22.Final/netty-resolver-4.2.22.Final.pom
+e0026677d5525a8132c3327743ebae784953862d8fe8746179a21a250a0bdf05  com/github/thxmasj/backend/core/0.7.4/core-0.7.4.jar
 e006dd8894f9fc7b75fc32bb12fe5ed8be65667d5b454f99e2e0b8c5bb8d30b3  org/junit/junit-bom/5.10.0/junit-bom-5.10.0.pom
 e049cf5b77d09c24e83db9fd8f5019bdf86dc37a3357f5634c56fb157ecda248  org/apache/maven/reporting/maven-reporting-impl/4.0.0/maven-reporting-impl-4.0.0.pom
+e05cf2252ffa0e9cba39f88b3f088c54af2b710f78d440cc91247e80a1e2d294  com/github/thxmasj/backend/diagram/0.7.4/diagram-0.7.4.pom
 e067317a47ed9e84b2ba85a76d3cf72980e2b0dc873a90b9cbfe74fe80c37c17  org/sonatype/plexus/plexus-build-api/0.0.7/plexus-build-api-0.0.7.pom
 e0f3269fa23de0c83130c5659f5f9514cc5422c0bcdf45f2eae004a78b9fca34  commons-codec/commons-codec/1.19.0/commons-codec-1.19.0.pom
 e1522945218456f3649a39bc4afd70ce4bd466221519dba7d378f2141a4642ca  org/apache/commons/commons-compress/1.28.0/commons-compress-1.28.0.jar
@@ -544,6 +545,7 @@ e5c6bafaecba61ed79ef372d2d2b4e4a9615a7e0119f30b6d08338ca506f4b7a  io/netty/netty
 e67459d4882424ac6374f40db1c8f4a2e88946b340ba072c80be932a2be4644d  org/junit/junit-bom/5.11.0/junit-bom-5.11.0.pom
 e6b0a56700acfe0860a31770558058e530aa3fe3090d24c9cc67f61be70db564  io/projectreactor/netty/reactor-netty-http/1.4.1/reactor-netty-http-1.4.1.jar
 e758a3f1464627847d45e3b909fc6dd2f587c1471e0d0daa2975d6434458318d  org/codehaus/plexus/plexus-java/1.6.0/plexus-java-1.6.0.pom
+e7bd2bdf9bbe6da84787bc696f400cd01188c9d438dfc9c6fe11a0da609cfda4  com/github/thxmasj/backend/backend-modules/0.7.4/backend-modules-0.7.4.pom
 e7eb28c7e63d1c0c03653a35045f06b3250323df76195adf77607087fe1a9889  org/apache/maven/surefire/common-java5/3.7.0/common-java5-3.7.0.jar
 e9e70fdb26ff8b1f15435e3a68866a25c85b1694007e0fbdfe84e48e946fe463  org/apache/maven/reporting/maven-reporting-impl/4.0.0/maven-reporting-impl-4.0.0.jar
 ea0fb93dafec8adde218ce2a11f0f84ebec2b822c1d9be8b2ed9cd61ed654cf3  org/eclipse/sisu/org.eclipse.sisu.inject/1.0.0/org.eclipse.sisu.inject-1.0.0.pom
@@ -559,7 +561,6 @@ ef608b83c3bb6c8e3e6b3beaa38842ba15963b46495e4af91b0746c8b750f3b9  org/tukaani/xz
 f0eee932bfb246b0dfbebc089261364c603dbadead18fc55fd6342c17c56f34c  org/bouncycastle/bc-jdk18on-bom/1.84/bc-jdk18on-bom-1.84.pom
 f109fb70888e5ec9b42ffd42d2324004a35f9b0eb64ec89092134f0dee3128cc  eu/maveniverse/maven/domtrip/domtrip/1.5.1/domtrip-1.5.1.pom
 f21d19eb49b4a66cd85354a9ee7335439ea92a368173760a202766008cc19924  org/apache/maven/shared/maven-shared-incremental/1.1/maven-shared-incremental-1.1.pom
-f25b5ae3fae368c5edeb97ecc5b17abdd265981fb4870434419a815962fcf192  com/github/thxmasj/backend/diagram/0.7.3/diagram-0.7.3.jar
 f2a474882de85c01d1361e190ff556e107a2050e4ef9a783e96a19db55c7a89a  io/netty/netty-transport/4.2.22.Final/netty-transport-4.2.22.Final.pom
 f2a6a4668dd833cfe559dd345929196e7b61ed13f6c03f8e087ffba3d85be807  org/apache/maven/plugins/maven-compiler-plugin/3.16.0/maven-compiler-plugin-3.16.0.jar
 f323e39c6e37a14ae8dee7277c8b2cc237828e3f80f1c1b521892b853e0637d9  org/apache/maven/surefire/surefire-logger-api/3.6.1/surefire-logger-api-3.6.1.pom
@@ -568,6 +569,7 @@ f3e804d91571075e6367cff9020641d79d66bc46a6c13a62fcba1d369cd8936d  org/apache/mav
 f43ff6fee0b32533765b3406648d6a5532f85d5e488079480788cb36e79d0980  org/apache/maven/shared/maven-shared-components/33/maven-shared-components-33.pom
 f48e88538aac145eb3ae0345a9ebd055b28f329a35dce8d1e9281325ca9b0ea2  org/junit/junit-bom/5.11.2/junit-bom-5.11.2.pom
 f4a846c448ca85358279184a310f6ee3f46fa39688f74a72961c1bfe222f28a6  org/apache/maven/doxia/doxia-module-apt/2.0.0/doxia-module-apt-2.0.0.jar
+f4b52def6e221c3d0453759ac5e6ba52123891cf26447e1b717319cc312e0131  com/github/thxmasj/backend/transport-inbox/0.7.4/transport-inbox-0.7.4.jar
 f4bd1a20bcf72138387b707a4ffe56cba3feca2017f762642b3486dc2e66751c  org/apache/maven/surefire/surefire/3.7.0/surefire-3.7.0.pom
 f57bfc51c2b8b98ca19c5a6f6200284bed171eafb7b3e90188936ff524b1bdea  org/apache/maven/surefire/surefire-providers/3.7.0/surefire-providers-3.7.0.pom
 f64e09f8641adaad8bddf9276b359e6574cb51d7f87221fa0f999cae879932bf  io/netty/netty-transport-native-unix-common/4.2.22.Final/netty-transport-native-unix-common-4.2.22.Final.jar
@@ -576,7 +578,7 @@ f6ec9ef75a41d1b826e5ecf02d92c5de90a6bc70ea93d5340988703223bf2205  org/apache/mav
 f75ca597789b3dac58f61857b9ac2e1034a68fa672db35055a8fb4509e325f28  org/reactivestreams/reactive-streams/1.0.4/reactive-streams-1.0.4.jar
 f7a76d3a3bbeb53f5f36e19ee57ddc2099f3be1d599039090254d1f0fdf0b854  org/codehaus/plexus/plexus-io/3.5.1/plexus-io-3.5.1.pom
 f7bfa23ef465eb490100e52a5be48ce3939934b9eb47ed6665f429d0bd8b34d6  tools/jackson/core/jackson-core/3.3.0/jackson-core-3.3.0.pom
-f9799d91e9039041e1b3ee1271afccb1f48bb9a3dd56e0c881f2e8ea11d195e3  com/github/thxmasj/backend/backend-transport/0.7.3/backend-transport-0.7.3.pom
+f8ca9e39ccfd5d9374efa789cb36a8a91238c337cf84abe82325e2977e5efd07  com/github/thxmasj/backend/backend-parent/0.7.4/backend-parent-0.7.4.pom
 f9bd338be70d4bc4d8f3f10cdfab7baec089fd3b3ef1013d4ca64c4e7f2163d5  org/eclipse/sisu/org.eclipse.sisu.plexus/1.0.0/org.eclipse.sisu.plexus-1.0.0.pom
 fa68451ea830572ed43ffe51d75b6a05f7a5e665a602a51f49d6be02063a65f3  org/junit/junit-bom/5.13.1/junit-bom-5.13.1.pom
 faa7947c2020967ad0c92b259ee9fa361d05e90cd036d17c37098bb1edaea3a3  org/codehaus/plexus/plexus/25/plexus-25.pom
@@ -584,8 +586,6 @@ fb046a9c229437928bb11c2d27c8b5d773eb8a25e60cbd253d985210dedc2684  org/slf4j/slf4
 fb40265f982548212ff82e362e59732b2187ec6f0d80182885c14ef1f982827a  org/sonatype/oss/oss-parent/9/oss-parent-9.pom
 fb8c5e55e30a7addb4ff210858a0e8d2494ed6757bbe19012da99d51586c3cbb  org/apache/commons/commons-parent/22/commons-parent-22.pom
 fc0f3effea7514e4f214df1afb672f54c982e78e5ca3b32b34196c7d056a1aa4  org/codehaus/plexus/plexus-io/3.6.0/plexus-io-3.6.0.jar
-fc7f4f0ab201bb649f5f0ea6385a37e371a9581e18d908f7ad1504da49a3ee73  com/github/thxmasj/backend/transport-inbox/0.7.3/transport-inbox-0.7.3.jar
-fc910a0a78e3c308d5fd51436e75d071afea2bb5f74ecd25b1e8860b2688d520  com/github/thxmasj/backend/backend-modules/0.7.3/backend-modules-0.7.3.pom
 fce8fbcf008d491b94fb08220225a28d3f890976e4d59be300be4e12e538f646  org/apache/maven/surefire/surefire-shared-utils/3.6.1/surefire-shared-utils-3.6.1.pom
 fda65a9ad0e1ac0c88987106e89aa4d8b2a2495e7e042371efa83813f65b7295  com/github/cliftonlabs/json-simple/3.0.2/json-simple-3.0.2.jar
 fdbef3137a28f63bb0cb93487803080ede746a4ec3d421e36c6f0c305c35e5e4  io/airlift/aircompressor/0.27/aircompressor-0.27.jar
