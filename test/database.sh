@@ -1,4 +1,5 @@
-# Functions of bin/start-mssql.sh, which sources this file from the repository root.
+# Functions shared by bin/start-mssql.sh and bin/start-postgres.sh, which source this file from the repository root.
+# Copied from the-backend-project/agents into each repository that uses its shared files: change it there.
 # A person running the scripts is asked before anything is replaced. Without a terminal, e.g. in CI, the scripts fail
 # instead of asking.
 
@@ -40,12 +41,17 @@ replace_existing() {
   docker rm -f "$1" > /dev/null
 }
 
-# Pulls an image, trying again on failure, as a registry may fail now and then
+# Pulls an image, trying again on failure, as a registry may fail now and then. Takes the arguments of docker pull.
 pull() {
   for attempt in 1 2; do
-    docker pull -q "$1" > /dev/null && return 0
-    echo "Pulling $1 failed (attempt $attempt), trying again"
+    docker pull -q "$@" > /dev/null && return 0
+    echo "Pulling $* failed (attempt $attempt), trying again"
     sleep 5
   done
-  docker pull -q "$1" > /dev/null
+  docker pull -q "$@" > /dev/null
+}
+
+# Prints the time and the step the script takes next, so that a slow start shows which step takes the time
+step() {
+  echo "$(date -u +%T) $1"
 }
